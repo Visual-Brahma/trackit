@@ -18,6 +18,7 @@
     "content_scripts": [
         {
             "js": [
+                "attendance-core.js",
                 "attendance.js"
             ],
             "matches": [
@@ -47,5 +48,5 @@
     "permissions": [
         "storage"
     ],
-    "version": "1.8"
+    "version": "1.9"
 }

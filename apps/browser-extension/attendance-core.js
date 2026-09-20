@@ -70,6 +70,10 @@
         return `meet_attendance_report_${meetCode}_${date.getTime()}`;
     }
 
+    function isCompletedReportKey(key) {
+        return typeof key === "string" && key.startsWith("meet_attendance_report_");
+    }
+
     function serializeDraft(state, updatedAt) {
         const savedAt = asDate(updatedAt) || new Date();
 
@@ -150,6 +154,7 @@
         formatDate,
         formatTime,
         getParticipantKey,
+        isCompletedReportKey,
         isSameLocalDay,
         restoreDraft,
         serializeDraft,

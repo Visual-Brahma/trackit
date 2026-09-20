@@ -28,6 +28,7 @@
         },
         {
             "js": [
+                "attendance-core.js",
                 "save.js"
             ],
             "matches": [

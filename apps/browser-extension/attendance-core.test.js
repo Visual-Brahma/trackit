@@ -15,6 +15,18 @@ test("participant IDs take precedence over mutable avatars and names", () => {
     assert.equal(attendanceCore.getParticipantKey("", "", "Alice"), "name:ALICE");
 });
 
+test("only completed reports are eligible for website transfer", () => {
+    assert.equal(
+        attendanceCore.isCompletedReportKey("meet_attendance_report_abc-defg-hij_123"),
+        true
+    );
+    assert.equal(
+        attendanceCore.isCompletedReportKey("trackit_attendance_draft_abc-defg-hij"),
+        false
+    );
+    assert.equal(attendanceCore.isCompletedReportKey("unrelated-setting"), false);
+});
+
 test("drafts round-trip dates and participant maps", () => {
     const startTime = new Date(2026, 8, 20, 10, 0, 0);
     const lastSeen = new Date(2026, 8, 20, 10, 5, 0);

@@ -1,14 +1,17 @@
 "use client";
 import { useState, useEffect } from "react";
 import { LayoutProps } from "@/types";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import ThemeSelector from "./theme_changer";
 import { buttonVariants } from "@repo/ui/button";
 import Footer from "./footer";
 import Logo from "../logo";
+import { LocaleSwitcher } from "./locale-switcher";
+import { useTranslations } from "next-intl";
 
 const Layout = ({ children }: LayoutProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const t = useTranslations("Navigation");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,11 +43,12 @@ const Layout = ({ children }: LayoutProps) => {
             </p>
           </Link>
           <div className="flex items-center justify-center gap-1">
+            <LocaleSwitcher className="w-[130px]" />
             <Link
               href="/dashboard"
               className={buttonVariants({ variant: "default" })}
             >
-              {"Get Started"}
+              {t("getStarted")}
             </Link>
             <ThemeSelector />
           </div>

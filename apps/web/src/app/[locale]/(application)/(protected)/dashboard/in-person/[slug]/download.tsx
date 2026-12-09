@@ -9,8 +9,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/ui/dropdown";
-import { formatDatetime, formatTime } from "@/lib/utils/format";
 import { Button } from "@repo/ui/button";
+import { useFormatter, useTranslations } from "next-intl";
 
 export default function DownloadInPersonEventAttendance({
   downloadData,
@@ -33,15 +33,28 @@ export default function DownloadInPersonEventAttendance({
     attendeesCount: number;
   };
 }) {
+  const t = useTranslations("InPerson.download");
+  const common = useTranslations("Common");
+  const format = useFormatter();
+
+  const formatCheckIn = (date: Date | null) =>
+    date
+      ? format.dateTime(date, { hour: "numeric", minute: "numeric" })
+      : common("notCheckedIn");
+
   const downloadCsv = () => {
     csvDownload({
       filename: `trackit-report-${info.slug}.csv`,
       delimiter: ",",
-      headers: ["Participant Name", "Email", "Check-In Time"],
+      headers: [
+        "\uFEFF" + t("participantName"),
+        t("email"),
+        t("checkInTime"),
+      ],
       data: downloadData.map((row) => [
         row.name,
         row.email,
-        row.checkInTime ? formatTime(row.checkInTime) : "Not Checked-In",
+        formatCheckIn(row.checkInTime),
       ]),
     });
   };
@@ -55,26 +68,46 @@ export default function DownloadInPersonEventAttendance({
 
     doc.setFontSize(15);
 
-    const title = "Trackit In Person Event Report";
-    const headers = [["Participant Name", "Email", "Check-In Time"]];
+    const headers = [[t("participantName"), t("email"), t("checkInTime")]];
 
     const data = downloadData.map((row) => [
       row.name,
       row.email,
-      row.checkInTime ? formatTime(row.checkInTime) : "Not Checked-In",
+      formatCheckIn(row.checkInTime),
     ]);
 
-    doc.text(title, 40, 40);
+    doc.text(t("title"), 40, 40);
     autoTable(doc, {
       startY: 50,
       body: [
-        ["Name", info.name],
-        ["Venue", info.venue],
-        ["Date", formatDatetime(info.date) || "-"],
-        ["Start Time", formatTime(info.startTime)],
-        ["End Time", info.endTime ? formatTime(info.endTime) : ""],
-        ["Participants", info.attendeesCount],
-        ["Allowed Email Domains", info.allowedEmailDomains.join(", ")],
+        [t("name"), info.name],
+        [t("venue"), info.venue],
+        [
+          t("date"),
+          format.dateTime(info.date, {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          }),
+        ],
+        [
+          t("startTime"),
+          format.dateTime(info.startTime, {
+            hour: "numeric",
+            minute: "numeric",
+          }),
+        ],
+        [
+          t("endTime"),
+          info.endTime
+            ? format.dateTime(info.endTime, {
+                hour: "numeric",
+                minute: "numeric",
+              })
+            : "",
+        ],
+        [t("participants"), info.attendeesCount],
+        [t("allowedEmailDomains"), info.allowedEmailDomains.join(", ")],
       ],
     });
     autoTable(doc, {
@@ -86,14 +119,14 @@ export default function DownloadInPersonEventAttendance({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button> Download </Button>
+        <Button> {common("download")} </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={downloadCsv}>
-          Download (.csv)
+          {common("csv")}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={downloadPdf}>
-          Download (.pdf)
+          {common("pdf")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

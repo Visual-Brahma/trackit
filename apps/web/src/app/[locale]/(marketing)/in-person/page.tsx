@@ -3,60 +3,67 @@ import { buttonVariants } from "@repo/ui/button";
 import { cn } from "@repo/ui/utils";
 import { ChevronRight } from "lucide-react";
 import { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
 
-export const metadata: Metadata = {
-  title: "Trackit - In-Person event Check-In made easy",
-  description:
-    "Introducing In-Person event check-In with Trackit. Track attendance for your in-person events with ease. Get detailed reports on who attended, when and from where.",
-  keywords: [
-    "trackit",
-    "visual brahma",
-    "attendance",
-    "google meet",
-    "offline events",
-    "in-person event",
-  ],
-};
+export async function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: Locale };
+}): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "Marketing.InPerson" });
 
-const features: { id: number; title: string; description: string }[] = [
-  {
-    id: 1,
-    title: "Easy Check-In",
-    description:
-      "Simply scan the attendee QR code to check-in them for your in-person events.",
-  },
-  {
-    id: 2,
-    title: "Secure",
-    description: "We are working very sincerely to secure your data.",
-  },
-  {
-    id: 3,
-    title: "Restrict Email Domains",
-    description:
-      "You can restrict the email domains of the attendees. So only the attendees with the specified email domains can check-in the event.",
-  },
-  {
-    id: 4,
-    title: "Detailed Report",
-    description: "Get detailed report of attendance for your in-person events.",
-  },
-  {
-    id: 5,
-    title: "Attendance History",
-    description:
-      "All your attendance reports are securely stored in our database. You can access them anytime.",
-  },
-  {
-    id: 6,
-    title: "Full Control",
-    description:
-      "You have full access to your every data saved in our database.",
-  },
-];
+  return {
+    title: t("title"),
+    description: t("description"),
+    keywords: t.raw("keywords") as string[],
+  };
+}
 
-export default function InPersonEventsPage() {
+export default async function InPersonEventsPage({
+  params: { locale },
+}: {
+  params: { locale: Locale };
+}) {
+  const t = await getTranslations({
+    locale,
+    namespace: "Marketing.InPerson",
+  });
+
+  const features = [
+    {
+      id: 1,
+      title: t("features.checkInTitle"),
+      description: t("features.checkInDescription"),
+    },
+    {
+      id: 2,
+      title: t("features.secureTitle"),
+      description: t("features.secureDescription"),
+    },
+    {
+      id: 3,
+      title: t("features.domainsTitle"),
+      description: t("features.domainsDescription"),
+    },
+    {
+      id: 4,
+      title: t("features.reportTitle"),
+      description: t("features.reportDescription"),
+    },
+    {
+      id: 5,
+      title: t("features.historyTitle"),
+      description: t("features.historyDescription"),
+    },
+    {
+      id: 6,
+      title: t("features.controlTitle"),
+      description: t("features.controlDescription"),
+    },
+  ];
+
   return (
     <div className="snap-y">
       <div
@@ -72,7 +79,7 @@ export default function InPersonEventsPage() {
                 `inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent`,
               )}
             >
-              Introducing In-Person Events
+              {t("badge")}
             </span>
             <ChevronRight className="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
           </AnimatedGradientText>
@@ -82,18 +89,17 @@ export default function InPersonEventsPage() {
             "text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-center mb-8 max-w-screen-md"
           }
         >
-          Easy Check-Ins for In-Person Events
+          {t("heading")}
         </h1>
         <p
           className={
             "text-lg sm:text-xl md:text-2xl text-muted-foreground text-center mb-12 max-w-screen-sm"
           }
         >
-          Track attendance for your in-person events with ease. Get detailed
-          reports on of your events.
+          {t("subtitle")}
         </p>
         <Link href="/dashboard/in-person" className={buttonVariants()}>
-          Create an Event
+          {t("createEvent")}
         </Link>
       </div>
 
@@ -127,18 +133,17 @@ export default function InPersonEventsPage() {
             "text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-center mb-8 max-w-screen-md"
           }
         >
-          Get started with Trackit today
+          {t("ctaTitle")}
         </h1>
         <p
           className={
             "text-lg sm:text-xl md:text-2xl text-muted-foreground text-center mb-12 max-w-screen-sm"
           }
         >
-          Trackit provides deep insights of the attendance of online classes and
-          in-person events with great analysis tools.
+          {t("ctaDescription")}
         </p>
         <Link href="/dashboard/in-person" className={buttonVariants()}>
-          Create an Event
+          {t("createEvent")}
         </Link>
       </div>
     </div>

@@ -2,8 +2,7 @@
 
 import { buttonVariants } from "@repo/ui/button";
 import { cn } from "@repo/ui/utils";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 
 interface GroupNavbarProps {
   items: {

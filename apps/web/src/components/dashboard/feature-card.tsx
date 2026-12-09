@@ -3,7 +3,8 @@ import { Card, CardContent, CardFooter, CardHeader } from "@repo/ui/card";
 import { BackgroundGradient } from "@repo/ui/background-gradient";
 import { TypographyH4 } from "@repo/ui/typography";
 import { ReactNode } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 
 export interface FeatureCardProps {
   title: string;
@@ -13,13 +14,15 @@ export interface FeatureCardProps {
   disabled?: boolean;
 }
 
-export const FeatureCard = ({
+export const FeatureCard = async ({
   title,
   description,
   icon,
   disabled,
   href,
 }: FeatureCardProps) => {
+  const t = await getTranslations("Common");
+
   return (
     <BackgroundGradient className="rounded-xl h-full">
       <Card className="h-full">
@@ -36,7 +39,7 @@ export const FeatureCard = ({
         </CardContent>
         <CardFooter>
           <Button disabled={disabled}>
-            <Link href={href || ""}>Try Now</Link>
+            <Link href={href || ""}>{t("tryNow")}</Link>
           </Button>
         </CardFooter>
       </Card>

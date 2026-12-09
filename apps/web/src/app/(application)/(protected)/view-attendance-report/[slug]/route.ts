@@ -14,8 +14,10 @@ export async function GET(req: NextRequest) {
     .executeTakeFirst();
 
   if (report) {
+    const locale = req.cookies.get("NEXT_LOCALE")?.value;
+    const prefix = locale && locale !== "en" ? `/${locale}` : "";
     return NextResponse.redirect(
-      new URL(`/g/${report.groupId}/r/${report.slug}`, req.url),
+      new URL(`${prefix}/g/${report.groupId}/r/${report.slug}`, req.url),
     );
   }
 

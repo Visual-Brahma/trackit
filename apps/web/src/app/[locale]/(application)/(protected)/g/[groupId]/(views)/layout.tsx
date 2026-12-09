@@ -5,6 +5,7 @@ import { LayoutProps } from "@/types";
 import { TypographyH2, TypographyP } from "@repo/ui/typography";
 import { getServerSession } from "next-auth";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 
 export default async function GroupLayout({
   children,
@@ -18,6 +19,8 @@ export default async function GroupLayout({
   if (!email) {
     return <UnAuthenticatedUserError />;
   }
+
+  const t = await getTranslations("Groups");
 
   const groupInfo = await dbClient
     .selectFrom("Group")
@@ -38,26 +41,26 @@ export default async function GroupLayout({
 
   const groupNavbarItems = [
     {
-      title: "Stream",
+      title: t("stream"),
       href: `/g/${groupId}`,
     },
     {
-      title: "Attendance",
+      title: t("attendance"),
       href: `/g/${groupId}/attendance`,
     },
     {
-      title: "Schedule",
+      title: t("schedule"),
       href: `/g/${groupId}/schedule`,
     },
     {
-      title: "Members",
+      title: t("members"),
       href: `/g/${groupId}/members`,
     },
   ];
 
   if (isOwnerOrAdmin) {
     groupNavbarItems.push({
-      title: "Settings",
+      title: t("settings"),
       href: `/g/${groupId}/settings`,
     });
   }

@@ -10,7 +10,7 @@ import {
 } from "@repo/ui/card";
 import { TypographyH2, TypographyP } from "@repo/ui/typography";
 import { getServerSession } from "next-auth";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 const GroupsPage = async () => {
   const session = await getServerSession();
@@ -19,6 +19,8 @@ const GroupsPage = async () => {
   if (!email) {
     return <UnAuthenticatedUserError />;
   }
+
+  const t = await getTranslations("Groups");
 
   const groups = await dbClient
     .selectFrom("Group")
@@ -30,18 +32,16 @@ const GroupsPage = async () => {
 
   return (
     <div>
-      <TypographyH2>My Groups</TypographyH2>
+      <TypographyH2>{t("title")}</TypographyH2>
 
       <div className="flex flex-col md:flex-row items-start justify-between gap-2">
         <TypographyP className="my-4 max-w-xl">
-          Groups help you organise attendance reports with same participants.
-          You can chat, schedule meetings, get better overview of attendance of
-          members over time and more.
+          {t("description")}
         </TypographyP>
 
         <div className="flex items-center justify-center gap-1">
-          <Button>Create</Button>
-          <Button>Join</Button>
+          <Button>{t("create")}</Button>
+          <Button>{t("join")}</Button>
         </div>
       </div>
 
@@ -63,7 +63,7 @@ const GroupsPage = async () => {
               {/* <Link href={`/g/${group.id}`} className={buttonVariants()}>
                 View
               </Link> */}
-              <Button disabled>View</Button>
+              <Button disabled>{t("view")}</Button>
             </CardFooter>
           </Card>
         ))}

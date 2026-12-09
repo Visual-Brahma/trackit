@@ -16,14 +16,15 @@ import { LoadingCircle } from "@repo/ui/icons";
 import { AttendanceReportParticipant } from "./report-table";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
-import { AttendanceReportInfoProps } from "./info";
-import { formatDatetime, formatTime } from "@/lib/utils/format";
+import type { AttendanceReportInfoProps } from "./types";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/ui/dropdown";
+import { useLocale, useFormatter, useTranslations } from "next-intl";
+import { routing } from "@/i18n/routing";
 
 interface AttendanceReportShareViewProps {
   groupId: string;
@@ -53,22 +54,28 @@ export const AttendanceReportShareView = ({
   const [emails, setEmails] = useState<string[]>([]);
   const [sharedWith, setSharedWith] = useState(people);
   const [isPublicReport, setIsPublicReport] = useState<boolean>(isPublic);
+  const t = useTranslations("Reports");
+  const common = useTranslations("Common");
+  const format = useFormatter();
+  const locale = useLocale();
+
+  const headerNames = [
+    "\uFEFF" + t("download.participantName"),
+    t("download.joinTime"),
+    t("download.exitTime"),
+    t("download.attendancePercentage"),
+  ];
 
   const downloadCsv = () => {
     csvDownload({
       filename: `trackit-report-${slug}.csv`,
       delimiter: ",",
-      headers: [
-        "Participant Name",
-        "Join Time",
-        "Exit Time",
-        "Attendance Percentage",
-      ],
+      headers: headerNames,
       data: downloadData.map((row) => [
         row.name,
         row.joinTime,
         row.exitTime,
-        `${row.attendancePercentage}%`,
+        format.number(row.attendancePercentage / 100, { style: "percent" }),
       ]),
     });
   };
@@ -82,28 +89,51 @@ export const AttendanceReportShareView = ({
 
     doc.setFontSize(15);
 
-    const title = "Trackit Attendance Report";
     const headers = [
-      ["Participant Name", "Join Time", "Exit Time", "Attendance Percentage"],
+      [
+        t("download.participantName"),
+        t("download.joinTime"),
+        t("download.exitTime"),
+        t("download.attendancePercentage"),
+      ],
     ];
 
     const data = downloadData.map((row) => [
       row.name,
       row.joinTime,
       row.exitTime,
-      `${row.attendancePercentage}%`,
+      format.number(row.attendancePercentage / 100, { style: "percent" }),
     ]);
 
-    doc.text(title, 40, 40);
+    doc.text(t("download.title"), 40, 40);
     autoTable(doc, {
       startY: 50,
       body: [
-        ["Meetcode", reportInfo.meetcode],
-        ["Date", formatDatetime(reportInfo.date) || "-"],
-        ["Start Time", formatTime(reportInfo.startTimestamp.toISOString().split("T")[1]!.split(".")[0]!)],
-        ["End Time", formatTime(reportInfo.endTimestamp.toISOString().split("T")[1]!.split(".")[0]!)],
-        ["Duration", reportInfo.duration],
-        ["Participants", reportInfo.participantsCount],
+        [t("infoMeetcode"), reportInfo.meetcode],
+        [
+          t("infoDate"),
+          format.dateTime(reportInfo.date, {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          }),
+        ],
+        [
+          t("infoStartTime"),
+          format.dateTime(reportInfo.startTimestamp, {
+            hour: "numeric",
+            minute: "numeric",
+          }),
+        ],
+        [
+          t("infoEndTime"),
+          format.dateTime(reportInfo.endTimestamp, {
+            hour: "numeric",
+            minute: "numeric",
+          }),
+        ],
+        [t("infoDuration"), reportInfo.duration],
+        [t("infoParticipants"), reportInfo.participantsCount],
       ],
     });
     autoTable(doc, {
@@ -118,7 +148,7 @@ export const AttendanceReportShareView = ({
     if (await toggleReportPublicStatus(slug, groupId, !isPublicReport)) {
       setIsPublicReport(!isPublicReport);
     } else {
-      toast.error("Failed to update report public view status");
+      toast.error(t("publicStatusError"));
     }
     setIsLoading({ loading: false });
   };
@@ -139,7 +169,7 @@ export const AttendanceReportShareView = ({
       );
       setEmails([]);
     } else {
-      toast.error("Failed to share report");
+      toast.error(t("shareError"));
     }
     setIsLoading({ loading: false });
   };
@@ -149,30 +179,31 @@ export const AttendanceReportShareView = ({
       <div className="flex items-center justify-start gap-2 my-4">
         <Button
           onClick={async () => {
+            const prefix = locale !== routing.defaultLocale ? `/${locale}` : "";
             await navigator.clipboard.writeText(
-              `${window.location.origin}/g/${groupId}/r/${slug}`,
+              `${window.location.origin}${prefix}/g/${groupId}/r/${slug}`,
             );
-            toast.success("Link copied to clipboard");
+            toast.success(common("linkCopied"));
           }}
         >
-          Copy Link
+          {t("copyLink")}
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button> Download </Button>
+            <Button> {common("download")} </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={downloadCsv}>
-              Download (.csv)
+              {t("downloadCsv")}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={downloadPdf}>
-              Download (.pdf)
+              {t("downloadPdf")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
       <div className="flex items-center space-x-4 w-full justify-between max-w-md my-4">
-        <TypographyP>Anyone with link can view</TypographyP>
+        <TypographyP>{t("anyoneWithLink")}</TypographyP>
         <div className="flex items-center justify-center gap-2">
           <Switch
             checked={isPublicReport}
@@ -198,7 +229,7 @@ export const AttendanceReportShareView = ({
             }
             onClick={handleAttendanceReportShare}
           >
-            Share
+            {t("share")}
           </Button>
           {isloading.loading && isloading.shareMode === "email" && (
             <LoadingCircle />

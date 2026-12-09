@@ -3,11 +3,13 @@ import { endInPersonEvent } from "@/lib/api/in-person";
 import { Button } from "@repo/ui/button";
 import Loading from "@repo/ui/loading";
 import { toast } from "@repo/ui/sonner";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function StopAcceptingResponsesForm({ id }: { id: number }) {
   const router = useRouter();
+  const t = useTranslations("InPerson.info");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async () => {
@@ -18,16 +20,16 @@ export default function StopAcceptingResponsesForm({ id }: { id: number }) {
     });
 
     if (res) {
-      toast.success("Successfully stopped accepting responses");
+      toast.success(t("stopped"));
       router.refresh();
     } else {
-      toast.error("Failed to stop accepting responses");
+      toast.error(t("stopError"));
     }
     setIsLoading(false);
   };
   return (
     <Button onClick={handleSubmit}>
-      {isLoading ? <Loading /> : "Stop Accepting Responses"}
+      {isLoading ? <Loading /> : t("stopAccepting")}
     </Button>
   );
 }

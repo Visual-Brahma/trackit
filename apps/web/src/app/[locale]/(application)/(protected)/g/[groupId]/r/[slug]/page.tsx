@@ -4,7 +4,7 @@ import { AttendanceReportInfo } from "@/components/dashboard/reports/info";
 import AttendanceReportShareView from "@/components/dashboard/reports/share";
 import {
   AttendanceReportParticipant,
-  attendanceReportParticipantsTableColumns,
+  AttendanceReportParticipantsTable,
 } from "@/components/dashboard/reports/report-table";
 import { getServerSession } from "next-auth";
 import { dbClient } from "@/lib/db/db_client";
@@ -12,12 +12,17 @@ import { notFound } from "next/navigation";
 import {
   extractMeetCodeFromLink,
   formatTime,
-  getDurationBetweenDates,
+  getDurationParts,
 } from "@/lib/utils/format";
 import { MeetingPlatform } from "@/types/database.types";
 import { AttendanceReportSettingsView } from "@/components/dashboard/reports/settings";
 import { UnAuthenticatedUserError } from "@/components/errors/unauthenticated";
-import ListTable from "@/components/dashboard/table";
+import {
+  getFormatter,
+  getLocale,
+  getTimeZone,
+  getTranslations,
+} from "next-intl/server";
 
 const AttendanceReportViewPage = async ({
   params,
@@ -30,6 +35,12 @@ const AttendanceReportViewPage = async ({
   if (!email) {
     return <UnAuthenticatedUserError />;
   }
+
+  const t = await getTranslations("Reports");
+  const units = await getTranslations("Common.units");
+  const format = await getFormatter();
+  const locale = await getLocale();
+  const timeZone = await getTimeZone();
 
   const isOwnerOrAdmin = await dbClient
     .selectFrom("AttendanceReport")
@@ -90,10 +101,17 @@ const AttendanceReportViewPage = async ({
     notFound();
   }
 
-  const [meetingDuration, durationInSeconds] = getDurationBetweenDates(
+  const { parts, seconds: durationInSeconds } = getDurationParts(
     report.startTime!,
     report.endTime!,
   );
+  const meetingDuration =
+    parts.length > 0
+      ? format.list(
+          parts.map(({ unit, value }) => units(unit, { count: value })),
+          { type: "unit" },
+        )
+      : "-";
 
   const attendanceReportData: AttendanceReportParticipant[] = (
     report.membersPresence as {
@@ -106,13 +124,18 @@ const AttendanceReportViewPage = async ({
   ).map((participant, idx) => ({
     id: participant.name + idx,
     name: participant.name,
-    joinTime: formatTime(participant.joinTime),
-    exitTime: formatTime(participant.leaveTime),
+    joinTime: formatTime(participant.joinTime, locale, timeZone),
+    exitTime: formatTime(participant.leaveTime, locale, timeZone),
     attendancePercentage: report.slug.startsWith("mac_")
       ? Math.min(participant.attendedDuration, 100)
-      : Math.min(parseFloat(
-          ((participant.attendedDuration / durationInSeconds) * 100).toFixed(2),
-        ), 100),  // In v1 we used to store attendance percentage in db, but in v2 we calculate it on the fly
+      : Math.min(
+          parseFloat(
+            ((participant.attendedDuration / durationInSeconds) * 100).toFixed(
+              2,
+            ),
+          ),
+          100,
+        ), // In v1 we used to store attendance percentage in db, but in v2 we calculate it on the fly
     avatar: participant.avatarUrl,
   }));
 
@@ -137,26 +160,22 @@ const AttendanceReportViewPage = async ({
 
   return (
     <div>
-      <TypographyH2>Attendance Report</TypographyH2>
-      <TypographyP className="my-4">
-        Your attendance report contains name, join time, and attendance
-        percentage of all the attendees.
-      </TypographyP>
+      <TypographyH2>{t("reportTitle")}</TypographyH2>
+      <TypographyP className="my-4">{t("reportDescription")}</TypographyP>
 
       <Tabs defaultValue="report" className="my-6">
         <TabsList>
-          <TabsTrigger value="report">Report</TabsTrigger>
-          {isOwnerOrAdmin && <TabsTrigger value="share">Share</TabsTrigger>}
-          <TabsTrigger value="info">Info</TabsTrigger>
+          <TabsTrigger value="report">{t("tabReport")}</TabsTrigger>
           {isOwnerOrAdmin && (
-            <TabsTrigger value="settings">Settings</TabsTrigger>
+            <TabsTrigger value="share">{t("tabShare")}</TabsTrigger>
+          )}
+          <TabsTrigger value="info">{t("tabInfo")}</TabsTrigger>
+          {isOwnerOrAdmin && (
+            <TabsTrigger value="settings">{t("tabSettings")}</TabsTrigger>
           )}
         </TabsList>
         <TabsContent value="report">
-          <ListTable<AttendanceReportParticipant>
-            data={attendanceReport.data}
-            columns={attendanceReportParticipantsTableColumns}
-          />
+          <AttendanceReportParticipantsTable data={attendanceReport.data} />
         </TabsContent>
         {isOwnerOrAdmin && (
           <TabsContent value="share">

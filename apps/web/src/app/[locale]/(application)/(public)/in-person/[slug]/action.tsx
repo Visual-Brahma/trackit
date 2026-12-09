@@ -1,13 +1,14 @@
 import { buttonVariants } from "@repo/ui/button";
 import { TypographyP } from "@repo/ui/typography";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Alert, AlertDescription, AlertTitle } from "@repo/ui/alert";
 import { CheckCircleIcon } from "lucide-react";
 import SignInButton from "@/components/signin-button";
 import RegisterToInPersonEventAction from "./register";
 import InPersonEventQrCode from "./qr";
+import { getTranslations } from "next-intl/server";
 
-export default function PageAction({
+export default async function PageAction({
   email,
   event,
   hasCheckedIn,
@@ -29,14 +30,14 @@ export default function PageAction({
   hasRegistered: boolean;
   userId?: string;
 }) {
+  const t = await getTranslations("InPerson.public");
+
   if (event.endTime && event.endTime < new Date()) {
     return (
       <div className="flex flex-col items-center justify-center lg:items-start">
-        <TypographyP className="mb-4">
-          This event has already ended.
-        </TypographyP>
+        <TypographyP className="mb-4">{t("ended")}</TypographyP>
         <Link href={`/dashboard/in-person`} className={buttonVariants()}>
-          Create your own event
+          {t("createOwn")}
         </Link>
       </div>
     );
@@ -45,10 +46,8 @@ export default function PageAction({
   if (!email) {
     return (
       <div className="flex flex-col items-center justify-center lg:items-start">
-        <TypographyP className="mb-4">
-          You must be signed in to check-in to this event.
-        </TypographyP>
-        <SignInButton callbackUrl={`/in-person/${event.slug}`} />
+        <TypographyP className="mb-4">{t("mustSignIn")}</TypographyP>
+        <SignInButton />
       </div>
     );
   }
@@ -65,11 +64,9 @@ export default function PageAction({
   if (!hasAccess) {
     return (
       <div className="flex flex-col items-center justify-center lg:items-start">
-        <TypographyP className="mb-4 text-destructive">
-          You do not have access to this event.
-        </TypographyP>
+        <TypographyP className="mb-4 text-destructive">{t("noAccess")}</TypographyP>
         <Link href={`/dashboard/in-person`} className={buttonVariants()}>
-          Create your own Event
+          {t("createOwnEvent")}
         </Link>
       </div>
     );
@@ -80,13 +77,11 @@ export default function PageAction({
       <div className="flex flex-col items-center justify-center lg:items-start gap-4">
         <Alert variant="success">
           <CheckCircleIcon className="h-4 w-4" />
-          <AlertTitle>Success</AlertTitle>
-          <AlertDescription>
-            You have already checked in to the event.
-          </AlertDescription>
+          <AlertTitle>{t("success")}</AlertTitle>
+          <AlertDescription>{t("alreadyCheckedIn")}</AlertDescription>
         </Alert>
         <Link href={`/dashboard/in-person`} className={buttonVariants()}>
-          Create your own Event
+          {t("createOwnEvent")}
         </Link>
       </div>
     );
@@ -96,9 +91,7 @@ export default function PageAction({
     return (
       <div className="flex flex-col items-center justify-center lg:items-start gap-4">
         <InPersonEventQrCode eventId={event.id} userId={userId} />
-        <TypographyP>
-          Show this QR code to the event organizer to check-in.
-        </TypographyP>
+        <TypographyP>{t("showQr")}</TypographyP>
       </div>
     );
   }

@@ -2,13 +2,14 @@
 
 import { saveAttendanceReport } from "@/lib/api/reports/upload";
 import { toast } from "@repo/ui/sonner";
-import { usePathname } from "next/navigation";
-import {useRouter} from "next13-progressbar"
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 export const UploadAttendanceReport = () => {
   const path = usePathname();
   const router = useRouter();
+  const t = useTranslations("Common");
 
   useEffect(() => {
     setTimeout(() => {
@@ -39,14 +40,14 @@ export const UploadAttendanceReport = () => {
           window.localStorage.removeItem(report.key);
 
           if (path.startsWith("/save-report")) {
-            toast.success("Report saved successfully.", {
+            const href = `/g/${response.groupId}/r/${response.slug}`;
+            toast.success(t("reportSaved"), {
               action: {
-                label: "View",
-                onClick: () =>
-                  router.push(`/g/${response.groupId}/r/${response.slug}`),
+                label: t("view"),
+                onClick: () => router.push(href),
               },
             });
-            router.push(`/g/${response.groupId}/r/${response.slug}`);
+            router.push(href);
           }
         }
       });

@@ -9,21 +9,25 @@ import { getServerSession } from "next-auth";
 import { Card, CardContent } from "@repo/ui/card";
 import { Button } from "@repo/ui/button";
 import { UnAuthenticatedUserError } from "@/components/errors/unauthenticated";
+import { getTranslations } from "next-intl/server";
+import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 
 const SettingsPage = async () => {
   const session = await getServerSession();
+  const t = await getTranslations("Settings");
+
   if (!session?.user?.email) {
-    toast.error("Error fetching user session");
+    toast.error(t("errorSession"));
     return <UnAuthenticatedUserError />;
   }
 
   const profile = await fetchUserProfile(session.user.email);
   if (!profile) {
-    toast.error("Error fetching profile");
+    toast.error(t("errorProfile"));
     return (
       <div>
         <TypographyP className="text-red-200">
-          Error fetching user profile
+          {t("errorProfileTitle")}
         </TypographyP>
       </div>
     );
@@ -31,14 +35,22 @@ const SettingsPage = async () => {
 
   return (
     <div>
-      <TypographyH2>Settings</TypographyH2>
+      <TypographyH2>{t("title")}</TypographyH2>
       <div className="my-4 mt-6">
-        <TypographyH3>General</TypographyH3>
-        <div className="w-full max-w-screen-md">
+        <TypographyH3>{t("general")}</TypographyH3>
+        <div className="w-full max-w-screen-md space-y-2">
           <NameForm name={profile.name || ""} email={session.user.email} />
           <div className="flex items-center space-x-4 w-full justify-between">
-            <TypographyP>Email</TypographyP>
+            <TypographyP>{t("email")}</TypographyP>
             <TypographyP>{profile.email}</TypographyP>
+          </div>
+          <div className="flex items-center space-x-4 w-full justify-between">
+            <TypographyP>{t("language")}</TypographyP>
+            <LocaleSwitcher className="w-[180px]" />
+          </div>
+          <div className="flex items-center space-x-4 w-full justify-between">
+            <TypographyP>{t("timeZone")}</TypographyP>
+            <TypographyP>{profile.timeZone}</TypographyP>
           </div>
         </div>
       </div>
@@ -47,19 +59,17 @@ const SettingsPage = async () => {
         email={session.user.email}
       />
       <div className="mt-6">
-        <TypographyH3>Danger Zone</TypographyH3>
+        <TypographyH3>{t("dangerZone")}</TypographyH3>
         <Card className="backdrop-blur-xl backdrop-opacity-60 my-6 bg-destructive/30 ring-2 w-full max-w-md px-2">
           <CardContent className="p-4 flex flex-col items-start justify-center space-y-2">
             <p className="text-sm text-left font-semibold">
-              Deleting your account will remove all your attendance reports,
-              group memberships and notes. This is an irreversible process,
-              think once more before moving ahead.
+              {t("deleteAccountDescription")}
             </p>
 
-            <p>You will soon have option to delete your account.</p>
+            <p>{t("deleteAccountSoon")}</p>
 
             <Button disabled variant="destructive">
-              Delete
+              {t("delete")}
             </Button>
           </CardContent>
         </Card>

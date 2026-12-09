@@ -14,73 +14,76 @@ import {
   UsersIcon,
 } from "lucide-react";
 import Script from "next/script";
+import { getTranslations } from "next-intl/server";
 
-const sidebarNavItems: SidebarNavProps["itemGroups"] = [
-  {
-    title: "General",
-    items: [
-      {
-        title: "Dashboard",
-        href: "/dashboard",
-        icon: <LayoutDashboardIcon className="mr-2 h-4 w-4" />,
-      },
-      {
-        title: "Groups",
-        href: "/dashboard/groups",
-        icon: <UsersIcon className="mr-2 h-4 w-4" />,
-      },
-      {
-        title: "In-Person",
-        href: "/dashboard/in-person",
-        icon: <MapPinIcon className="mr-2 h-4 w-4" />,
-        badge: {
-          text: "New",
-        },
-      },
-      {
-        title: "Reports",
-        href: "/dashboard/reports",
-        icon: <FileBarChart2Icon className="mr-2 h-4 w-4" />,
-      },
-      {
-        title: "Notes",
-        href: "/dashboard/notes",
-        icon: <StickyNoteIcon className="mr-2 h-4 w-4" />,
-        disabled: true,
-        badge: {
-          text: "Coming soon",
-        },
-      },
-      {
-        title: "Settings",
-        href: "/dashboard/settings",
-        icon: <CogIcon className="mr-2 h-4 w-4" />,
-      },
-    ],
-  },
-  {
-    title: "Help & Support",
-    items: [
-      {
-        title: "Docs",
-        href: "/guide",
-        icon: <BookOpenTextIcon className="mr-2 h-4 w-4" />,
-      },
-      {
-        title: "Contact Us",
-        href: "/contact-us",
-        icon: <SmartphoneNfcIcon className="mr-2 h-4 w-4" />,
-      },
-      {
-        title: "Feedback",
-        href: "/feedback",
-        icon: <MessageCircleHeartIcon className="mr-2 h-4 w-4" />,
-      },
-    ],
-  },
-];
+export default async function Layout({ children }: LayoutProps) {
+  const t = await getTranslations("Navigation");
 
-export default function Layout({ children }: LayoutProps) {
+  const sidebarNavItems: SidebarNavProps["itemGroups"] = [
+    {
+      title: t("general"),
+      items: [
+        {
+          title: t("dashboard"),
+          href: "/dashboard",
+          icon: <LayoutDashboardIcon className="mr-2 h-4 w-4" />,
+        },
+        {
+          title: t("groups"),
+          href: "/dashboard/groups",
+          icon: <UsersIcon className="mr-2 h-4 w-4" />,
+        },
+        {
+          title: t("inPerson"),
+          href: "/dashboard/in-person",
+          icon: <MapPinIcon className="mr-2 h-4 w-4" />,
+          badge: {
+            text: t("new"),
+          },
+        },
+        {
+          title: t("reports"),
+          href: "/dashboard/reports",
+          icon: <FileBarChart2Icon className="mr-2 h-4 w-4" />,
+        },
+        {
+          title: t("notes"),
+          href: "/dashboard/notes",
+          icon: <StickyNoteIcon className="mr-2 h-4 w-4" />,
+          disabled: true,
+          badge: {
+            text: t("comingSoon"),
+          },
+        },
+        {
+          title: t("settings"),
+          href: "/dashboard/settings",
+          icon: <CogIcon className="mr-2 h-4 w-4" />,
+        },
+      ],
+    },
+    {
+      title: t("helpSupport"),
+      items: [
+        {
+          title: t("docs"),
+          href: "/guide",
+          icon: <BookOpenTextIcon className="mr-2 h-4 w-4" />,
+        },
+        {
+          title: t("contactUs"),
+          href: "/contact-us",
+          icon: <SmartphoneNfcIcon className="mr-2 h-4 w-4" />,
+        },
+        {
+          title: t("feedback"),
+          href: "/feedback",
+          icon: <MessageCircleHeartIcon className="mr-2 h-4 w-4" />,
+        },
+      ],
+    },
+  ];
+
   return (
     <div className="max-h-screen">
       <div className="flex flex-col space-y-4 md:flex-row md:space-x-2 md:space-y-0">

@@ -25,33 +25,38 @@ import { Input } from "@repo/ui/input";
 import { EmailChipsInput } from "@repo/ui/email-chips-input";
 import { createInPersonAttendanceLink } from "@/lib/api/in-person";
 import { toast } from "@repo/ui/sonner";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { TypographyP } from "@repo/ui/typography";
 import { useState } from "react";
-import UploadEmailCsv from "./upload-csv";
-
-const FormSchema = z.object({
-  name: z.string().min(2),
-  venue: z.string().optional(),
-  allowedEmailDomains: z.array(z.string()).default([]),
-  allowedEmails: z.array(z.string()).default([]),
-});
+import { UploadEmailCsv } from "./upload-csv";
+import { useLocale, useTranslations } from "next-intl";
+import { routing } from "@/i18n/routing";
 
 export default function CreateInPersonAttendanceLinkForm() {
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
+  const t = useTranslations("InPerson.new");
+  const common = useTranslations("Common");
+  const validation = useTranslations("Validation");
+  const locale = useLocale();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [slug, setSlug] = useState<string | null>(null);
+
+  const formSchema = z.object({
+    name: z.string().min(2, validation("nameMin")),
+    venue: z.string().optional(),
+    allowedEmailDomains: z.array(z.string()).default([]),
+    allowedEmails: z.array(z.string()).default([]),
+  });
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
     defaultValues: {
       allowedEmailDomains: [],
       allowedEmails: [],
     },
   });
 
-  const { isSubmitting, isValidating } = form.formState;
-  const [slug, setSlug] = useState<string | null>(null);
-
-  const isLoading = isSubmitting || isValidating;
-
-  async function onSubmit(data: z.infer<typeof FormSchema>) {
+  async function onSubmit(data: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
     const timeStamp = new Date().toISOString();
     const res = await createInPersonAttendanceLink({
       ...data,
@@ -60,11 +65,12 @@ export default function CreateInPersonAttendanceLinkForm() {
     });
 
     if (res === false) {
-      toast.error("Failed to create attendance link");
+      toast.error(t("createError"));
     } else {
-      toast.success("Attendance link created successfully");
+      toast.success(t("created"));
       setSlug(res);
     }
+    setIsSubmitting(false);
   }
 
   return (
@@ -72,24 +78,26 @@ export default function CreateInPersonAttendanceLinkForm() {
       {slug && (
         <Card className="w-full max-w-lg">
           <CardContent className="mt-4 flex items-center justify-between gap-2">
-            <TypographyP>Attendance Link created successfully.</TypographyP>
+            <TypographyP>{t("createdCard")}</TypographyP>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
               <Button
                 variant={"secondary"}
                 onClick={async () => {
+                  const prefix =
+                    locale !== routing.defaultLocale ? `/${locale}` : "";
                   await navigator.clipboard.writeText(
-                    `${location.origin}/in-person/${slug}`,
+                    `${location.origin}${prefix}/in-person/${slug}`,
                   );
-                  toast.success("Link copied to clipboard");
+                  toast.success(common("linkCopied"));
                 }}
               >
-                Share
+                {common("share")}
               </Button>
               <Link
                 href={`/dashboard/in-person/${slug}`}
                 className={buttonVariants()}
               >
-                View
+                {common("view")}
               </Link>
             </div>
           </CardContent>
@@ -99,7 +107,7 @@ export default function CreateInPersonAttendanceLinkForm() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <CardHeader>
-              <CardTitle>Create Attendance Link</CardTitle>
+              <CardTitle>{t("title")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <FormField
@@ -107,10 +115,10 @@ export default function CreateInPersonAttendanceLinkForm() {
                 name={"name"}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Event Name</FormLabel>
+                    <FormLabel>{t("eventName")}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Event Name e.g. 'Tech Meetup'"
+                        placeholder={t("eventNamePlaceholder")}
                         defaultValue={field.value}
                         onChange={field.onChange}
                       />
@@ -124,10 +132,10 @@ export default function CreateInPersonAttendanceLinkForm() {
                 name={"venue"}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Venue</FormLabel>
+                    <FormLabel>{t("venue")}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Venue e.g. 'Apple Park'"
+                        placeholder={t("venuePlaceholder")}
                         defaultValue={field.value}
                         onChange={field.onChange}
                       />
@@ -141,7 +149,7 @@ export default function CreateInPersonAttendanceLinkForm() {
                 name={"allowedEmailDomains"}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Allowed Email Domains</FormLabel>
+                    <FormLabel>{t("allowedDomains")}</FormLabel>
                     <FormControl>
                       <EmailChipsInput
                         domainOnly
@@ -150,8 +158,7 @@ export default function CreateInPersonAttendanceLinkForm() {
                       />
                     </FormControl>
                     <FormDescription>
-                      Only users with emails from these domains will be allowed
-                      to check-in. Leave empty to allow all domains.
+                      {t("allowedDomainsDescription")}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -162,7 +169,7 @@ export default function CreateInPersonAttendanceLinkForm() {
                 name={"allowedEmails"}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Allowed Emails</FormLabel>
+                    <FormLabel>{t("allowedEmails")}</FormLabel>
                     <FormControl>
                       <div>
                         <EmailChipsInput
@@ -170,15 +177,13 @@ export default function CreateInPersonAttendanceLinkForm() {
                           setEmails={field.onChange}
                         />
                         <TypographyP className="my-2 text-center">
-                          Or
+                          {common("or")}
                         </TypographyP>
                         <UploadEmailCsv onComplete={field.onChange} />
                       </div>
                     </FormControl>
                     <FormDescription>
-                      Only users with these emails will be allowed to check-in.
-                      This will override the allowed email domains. Leave empty
-                      to allow anyone.
+                      {t("allowedEmailsDescription")}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -186,8 +191,8 @@ export default function CreateInPersonAttendanceLinkForm() {
               />
             </CardContent>
             <CardFooter>
-              <Button disabled={isLoading}>
-                {isLoading ? <LoadingCircle /> : "Create"}
+              <Button disabled={isSubmitting}>
+                {isSubmitting ? <LoadingCircle /> : common("create")}
               </Button>
             </CardFooter>
           </form>

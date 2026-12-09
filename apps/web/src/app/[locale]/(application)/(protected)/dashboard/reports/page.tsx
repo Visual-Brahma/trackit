@@ -1,17 +1,17 @@
 import { TypographyH2, TypographyP } from "@repo/ui/typography";
 import {
   AttendanceReportItem,
-  attendanceReportItemsTableColumns,
+  AttendanceReportsTable,
 } from "@/components/dashboard/reports/table";
 import { dbClient } from "@/lib/db/db_client";
 import { getServerSession } from "next-auth";
 import {
   extractMeetCodeFromLink,
-  getDurationBetweenDates,
+  getDurationParts,
 } from "@/lib/utils/format";
 import { MeetingPlatform } from "@/types/database.types";
 import { UnAuthenticatedUserError } from "@/components/errors/unauthenticated";
-import ListTable from "@/components/dashboard/table";
+import { getFormatter, getTranslations } from "next-intl/server";
 
 const ReportsPage = async () => {
   const session = await getServerSession();
@@ -20,6 +20,10 @@ const ReportsPage = async () => {
   if (!email) {
     return <UnAuthenticatedUserError />;
   }
+
+  const t = await getTranslations("Reports");
+  const units = await getTranslations("Common.units");
+  const format = await getFormatter();
 
   const attendanceReports = await dbClient
     .selectFrom("AttendanceReport")
@@ -52,21 +56,30 @@ const ReportsPage = async () => {
     )
     .execute();
 
-  const data: AttendanceReportItem[] = attendanceReports.map((report) => ({
-    id: report.id,
-    meetCode:
-      report.meetPlatform === MeetingPlatform.GOOGLE_MEET
-        ? extractMeetCodeFromLink(report.meetLink ?? "")
-        : report.meetLink ?? "-",
-    date: report.date,
-    participantsCount: report.participantsCount,
-    duration:
+  const data: AttendanceReportItem[] = attendanceReports.map((report) => {
+    const durationParts =
       report.startTime && report.endTime
-        ? getDurationBetweenDates(report.startTime, report.endTime)[0]
-        : "-",
-    groupId: report.groupId,
-    slug: report.slug,
-  }));
+        ? getDurationParts(report.startTime, report.endTime).parts.map(
+            ({ unit, value }) => units(unit, { count: value }),
+          )
+        : [];
+
+    return {
+      id: report.id,
+      meetCode:
+        report.meetPlatform === MeetingPlatform.GOOGLE_MEET
+          ? extractMeetCodeFromLink(report.meetLink ?? "")
+          : report.meetLink ?? "-",
+      date: report.date,
+      participantsCount: report.participantsCount,
+      duration:
+        durationParts.length > 0
+          ? format.list(durationParts, { type: "unit" })
+          : "-",
+      groupId: report.groupId,
+      slug: report.slug,
+    };
+  });
 
   data.sort((a, b) => {
     return b.date.getTime() - a.date.getTime();
@@ -74,16 +87,11 @@ const ReportsPage = async () => {
 
   return (
     <div>
-      <TypographyH2>Attendance Reports</TypographyH2>
-      <TypographyP className="my-4">
-        View, share and download your attendance reports
-      </TypographyP>
+      <TypographyH2>{t("title")}</TypographyH2>
+      <TypographyP className="my-4">{t("description")}</TypographyP>
 
       <div className="mt-6">
-        <ListTable<AttendanceReportItem>
-          data={data}
-          columns={attendanceReportItemsTableColumns}
-        />
+        <AttendanceReportsTable data={data} />
       </div>
     </div>
   );

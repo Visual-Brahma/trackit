@@ -1,6 +1,9 @@
 import Script from "next/script";
+import { getTranslations } from "next-intl/server";
 
-const FeedbackPage = () => {
+const FeedbackPage = async () => {
+  const t = await getTranslations("Feedback");
+
   return (
     <>
       <iframe
@@ -8,7 +11,7 @@ const FeedbackPage = () => {
         data-tally-src="https://tally.so/r/w72DxP?transparentBackground=1"
         width="100%"
         height="100%"
-        title="Trackit Feedback"
+        title={t("title")}
       ></iframe>
       <Script async src="https://tally.so/widgets/embed.js" />
     </>

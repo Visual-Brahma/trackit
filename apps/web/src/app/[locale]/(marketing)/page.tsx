@@ -3,46 +3,45 @@ import ExtensionChooser from "@/components/extension-chooser";
 import AnimatedGradientText from "@repo/ui/animated-gradient-text";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@repo/ui/utils";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 
-const features: { id: number; title: string; description: string }[] = [
-  {
-    id: 1,
-    title: "Fully Automatic",
-    description:
-      "Everything is done for you automatically. Just download trackit extension and relax.",
-  },
-  {
-    id: 2,
-    title: "Secure",
-    description: "We are working very sincerely to secure your data.",
-  },
-  {
-    id: 3,
-    title: "In-Person Events",
-    description: "Easy check-in management for in-person events.",
-  },
-  {
-    id: 4,
-    title: "Detailed Report",
-    description:
-      "Get detailed report of attendance for every google meet videocall.",
-  },
-  {
-    id: 5,
-    title: "Attendance History",
-    description:
-      "All your attendance reports are securely stored in our database. You can access them anytime.",
-  },
-  {
-    id: 6,
-    title: "Full Control",
-    description:
-      "You have full access to your every data saved in our database.",
-  },
-];
+const Home = async () => {
+  const t = await getTranslations("Marketing.Home");
 
-const Home = () => {
+  const features = [
+    {
+      id: 1,
+      title: t("features.automaticTitle"),
+      description: t("features.automaticDescription"),
+    },
+    {
+      id: 2,
+      title: t("features.secureTitle"),
+      description: t("features.secureDescription"),
+    },
+    {
+      id: 3,
+      title: t("features.inPersonTitle"),
+      description: t("features.inPersonDescription"),
+    },
+    {
+      id: 4,
+      title: t("features.reportTitle"),
+      description: t("features.reportDescription"),
+    },
+    {
+      id: 5,
+      title: t("features.historyTitle"),
+      description: t("features.historyDescription"),
+    },
+    {
+      id: 6,
+      title: t("features.controlTitle"),
+      description: t("features.controlDescription"),
+    },
+  ];
+
   return (
     <div className="snap-y">
       <div
@@ -58,7 +57,7 @@ const Home = () => {
                 `inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent`,
               )}
             >
-              Introducing In-Person Events
+              {t("badge")}
             </span>
             <ChevronRight className="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
           </AnimatedGradientText>
@@ -68,22 +67,21 @@ const Home = () => {
             "text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-center mb-8 max-w-screen-md"
           }
         >
-          The Attendance Tracker tool you’ll enjoy using
+          {t("title")}
         </h1>
         <p
           className={
             "text-lg sm:text-xl md:text-2xl text-muted-foreground text-center mb-4 max-w-screen-sm"
           }
         >
-          Automatically track attendance for your Google Meet meetings and get
-          detailed reports on who attended and how much.
+          {t("subtitle")}
         </p>
         <p
           className={
             "text-lg sm:text-xl md:text-2xl text-muted-foreground text-center mb-12 max-w-screen-sm"
           }
         >
-          Now with In-Person events check-in management.
+          {t("subtitleSecondary")}
         </p>
         <ExtensionChooser />
       </div>
@@ -117,22 +115,20 @@ const Home = () => {
                   "text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-left mb-8 max-w-screen-md"
                 }
               >
-                Fully Automatic
+                {t("automaticSectionTitle")}
               </h1>
               <p
                 className={
                   "text-lg sm:text-xl md:text-2xl text-gray-500 dark:text-gray-400 mb-12 text-left max-w-screen-md"
                 }
               >
-                Just download the extension and we will do the rest. Everytime
-                you join a google meet meeting, we will automatically start
-                tracking attendance for you.
+                {t("automaticSectionDescription")}
               </p>
             </div>
             <div className="rounded-2xl bg-gradient-to-t from-red-700 to-red-900 p-4 border-none outline-none sm:p-8">
               <Image
                 src={"/_static/chrome_ext.png"}
-                alt="Chrome Extension"
+                alt={t("chromeAlt")}
                 width={1920}
                 height={1080}
                 sizes="100vw"
@@ -147,7 +143,7 @@ const Home = () => {
             <div className="rounded-2xl bg-gradient-to-t from-red-700 to-red-900 p-4 border-none outline-none sm:p-8">
               <Image
                 src={"/_static/att_report.png"}
-                alt="Attendance Report"
+                alt={t("reportAlt")}
                 width={1894}
                 height={1020}
                 className="w-full h-full rounded-2xl"
@@ -159,15 +155,14 @@ const Home = () => {
                   "text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-left mb-8 max-w-screen-md"
                 }
               >
-                Detailed Attendance Report
+                {t("reportSectionTitle")}
               </h1>
               <p
                 className={
                   "text-lg sm:text-xl md:text-2xl text-muted-foreground mb-12 text-left max-w-screen-md"
                 }
               >
-                Get details of every participants joining time, total duration
-                they were present for and many more features are coming soon.
+                {t("reportSectionDescription")}
               </p>
             </div>
           </div>
@@ -184,15 +179,14 @@ const Home = () => {
             "text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-center mb-8 max-w-screen-md"
           }
         >
-          Get started with Trackit today
+          {t("ctaTitle")}
         </h1>
         <p
           className={
             "text-lg sm:text-xl md:text-2xl text-muted-foreground text-center mb-12 max-w-screen-sm"
           }
         >
-          Trackit provides deep insights of the attendance of online classes
-          with great analysis tools.
+          {t("ctaDescription")}
         </p>
         <ExtensionChooser />
       </div>

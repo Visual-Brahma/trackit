@@ -15,11 +15,16 @@ import { LayoutProps } from "@/types";
 
 export interface EmailLayoutProps extends LayoutProps {
   previewText: string;
+  locale?: string;
 }
 
-export const EmailLayout = ({ previewText, children }: EmailLayoutProps) => {
+export const EmailLayout = ({
+  previewText,
+  children,
+  locale = "en",
+}: EmailLayoutProps) => {
   return (
-    <Html>
+    <Html lang={locale}>
       <Head />
       <Preview>{previewText}</Preview>
       <Tailwind config={config}>

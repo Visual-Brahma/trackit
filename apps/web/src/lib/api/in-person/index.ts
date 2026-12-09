@@ -178,7 +178,7 @@ export const checkInToInPersonEvent = async ({
       .executeTakeFirst();
 
     if (!userPerm) {
-      return "You do not have permission to check-in to this event";
+      return "no_permission";
     }
 
     const attendance = await dbClient
@@ -190,7 +190,7 @@ export const checkInToInPersonEvent = async ({
       .executeTakeFirst();
 
     if (attendance && attendance.checkInTime) {
-      return "User already checked in";
+      return "already_checked_in";
     }
 
     const eventCheckIn = await dbClient

@@ -1,12 +1,11 @@
 "use client";
-import { formatDatetime, formatTime } from "@/lib/utils/format";
 import { Table, TableBody, TableCell, TableRow } from "@repo/ui/table";
 import StopAcceptingResponsesForm from "./end-link-form";
 import CopyAttendanceLink from "./copy-link";
-import { useEffect, useState } from "react";
 import DownloadInPersonEventAttendance from "./download";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@repo/ui/button";
+import { useFormatter, useTranslations } from "next-intl";
 
 export default function InPersonEventInfo({
   event,
@@ -30,79 +29,85 @@ export default function InPersonEventInfo({
     checkInTime: Date | null;
   }[];
 }) {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
+  const t = useTranslations("InPerson.info");
+  const common = useTranslations("Common");
+  const format = useFormatter();
 
   return (
     <div className="max-w-lg mt-6">
       <Table>
         <TableBody>
           <TableRow>
-            <TableCell className="font-medium">Name</TableCell>
+            <TableCell className="font-medium">{t("name")}</TableCell>
             <TableCell>{event.name}</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Date</TableCell>
+            <TableCell className="font-medium">{t("date")}</TableCell>
             <TableCell>
-              {isClient ? formatDatetime(event.date) || "-" : "-"}
+              {format.dateTime(event.date, {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })}
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Start Time</TableCell>
+            <TableCell className="font-medium">{t("startTime")}</TableCell>
             <TableCell>
-              {isClient ? formatTime(event.startTime) : "-"}
+              {format.dateTime(event.startTime, {
+                hour: "numeric",
+                minute: "numeric",
+              })}
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">End Time</TableCell>
+            <TableCell className="font-medium">{t("endTime")}</TableCell>
             <TableCell>
               {event.endTime === null ? (
                 <StopAcceptingResponsesForm id={event.id} />
-              ) : isClient ? (
-                formatTime(event.endTime)
               ) : (
-                ""
+                format.dateTime(event.endTime, {
+                  hour: "numeric",
+                  minute: "numeric",
+                })
               )}
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Venue</TableCell>
+            <TableCell className="font-medium">{t("venue")}</TableCell>
             <TableCell>{event.venue ?? "-"}</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Attendees</TableCell>
+            <TableCell className="font-medium">{t("attendees")}</TableCell>
             <TableCell>{event.attendeesCount}</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Allowed Email Domains</TableCell>
+            <TableCell className="font-medium">{t("allowedDomains")}</TableCell>
             <TableCell>
               {event.allowedEmailDomains.length > 0
                 ? event.allowedEmailDomains.join(", ")
-                : "All"}
+                : common("all")}
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Share Attendance Link</TableCell>
+            <TableCell className="font-medium">{t("shareLink")}</TableCell>
             <TableCell>
               <CopyAttendanceLink slug={event.slug} />
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Scan QR Code</TableCell>
+            <TableCell className="font-medium">{t("scanQr")}</TableCell>
             <TableCell>
               <Link
                 href="/dashboard/in-person/scan"
                 className={buttonVariants()}
               >
-                Scan
+                {t("scan")}
               </Link>
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Download Report</TableCell>
+            <TableCell className="font-medium">{t("downloadReport")}</TableCell>
             <TableCell>
               <DownloadInPersonEventAttendance
                 downloadData={downloadData}

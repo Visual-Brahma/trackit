@@ -11,12 +11,14 @@ import {
   requestMediaPermissions,
 } from "mic-check";
 import { LoadingCircle } from "@repo/ui/icons";
+import { useTranslations } from "next-intl";
 
 export default function QrCodeScanner() {
   const [isLoading, setIsLoading] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const lastResult = useRef<string>();
+  const t = useTranslations("InPerson.scan");
 
   useEffect(() => {
     checkMediaPermissions();
@@ -28,24 +30,15 @@ export default function QrCodeScanner() {
       .catch((error: MediaPermissionsError) => {
         console.log("MediaOnboardingDialog: ", error);
         if (error.type === MediaPermissionsErrorType.SystemPermissionDenied) {
-          // user denied permission
-          setError(
-            "Permission to access camera was denied. Please allow camera access to scan Qr code.",
-          );
+          setError(t("permissionDenied"));
         } else if (
           error.type === MediaPermissionsErrorType.UserPermissionDenied
         ) {
-          // browser doesn't have access to devices
-          setError(
-            "It seems like your browser doesn't have access to camera. Please allow camera access to scan Qr code.",
-          );
+          setError(t("browserNoCamera"));
         } else if (
           error.type === MediaPermissionsErrorType.CouldNotStartVideoSource
         ) {
-          // most likely when other apps or tabs are using the cam/mic (mostly windows)
-          setError(
-            "Other applications or browser tab might be using camera. Please close other camera applications or tabs and try again.",
-          );
+          setError(t("cameraBusy"));
         }
       });
   };
@@ -59,11 +52,13 @@ export default function QrCodeScanner() {
     });
 
     if (res === true) {
-      toast.success("Checked in successfully");
-    } else if (res === false) {
-      toast.error("Error checking in");
+      toast.success(t("checkedIn"));
+    } else if (res === "already_checked_in") {
+      toast.error(t("alreadyCheckedIn"));
+    } else if (res === "no_permission") {
+      toast.error(t("noPermission"));
     } else {
-      toast.error(res);
+      toast.error(t("error"));
     }
 
     setIsLoading(false);
@@ -100,18 +95,15 @@ export default function QrCodeScanner() {
   }
   return (
     <div className="flex flex-col items-center justify-center p-4 gap-4">
-      <TypographyP className="text-center">
-        Click the button below to scan attendee Qr Code. Camera permission is
-        required to scan Qr code.
-      </TypographyP>
+      <TypographyP className="text-center">{t("instructions")}</TypographyP>
       {error && <TypographyP className="text-destructive">{error}</TypographyP>}
       <Button onClick={() => setIsScanning(true)} disabled={isLoading}>
         {isLoading ? (
           <>
-            <LoadingCircle /> Checking In user
+            <LoadingCircle /> {t("checkingIn")}
           </>
         ) : (
-          "Scan Qr Code"
+          t("button")
         )}
       </Button>
     </div>

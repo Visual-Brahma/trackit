@@ -10,12 +10,11 @@ import React from "react";
 import { toast } from "@repo/ui/sonner";
 import { z } from "zod";
 import { parse } from "papaparse";
+import { useTranslations } from "next-intl";
 
-const FileSvgDraw = ({
-  message = "Make sure there is a column containing emails.",
-}: {
-  message?: string;
-}) => {
+const FileSvgDraw = ({ message }: { message: string }) => {
+  const t = useTranslations("InPerson.upload");
+
   return (
     <>
       <svg
@@ -34,8 +33,8 @@ const FileSvgDraw = ({
         />
       </svg>
       <p className="mb-1 text-sm text-gray-500 dark:text-gray-400">
-        <span className="font-semibold">Click to upload</span>
-        &nbsp; or drag and drop
+        <span className="font-semibold">{t("clickToUpload")}</span>
+        &nbsp; {t("orDragAndDrop")}
       </p>
       <p className="mb-1 text-xs text-gray-500 dark:text-gray-400">.csv</p>
       <p className="text-sm text-gray-500 dark:text-gray-400">{message}</p>
@@ -51,6 +50,7 @@ export const UploadEmailCsv = ({
   onComplete: Dispatch<SetStateAction<string[]>>;
 }) => {
   const [files, setFiles] = useState<File[] | null>(null);
+  const t = useTranslations("InPerson.upload");
 
   const dropZoneConfig = {
     maxFiles: 1,
@@ -63,7 +63,7 @@ export const UploadEmailCsv = ({
 
   const handleUpload = async (values: File[] | null) => {
     if (!values || values.length == 0) {
-      toast.error("Please select a file to upload");
+      toast.error(t("selectFile"));
       return;
     }
 
@@ -72,15 +72,13 @@ export const UploadEmailCsv = ({
     parse(file, {
       header: true,
       error: () => {
-        toast.error(
-          "Error extracting emails from file. Please make sure there is a column containing emails.",
-        );
+        toast.error(t("extractError"));
       },
       complete: (results) => {
         const csvColumns = results.meta.fields || [];
 
         if (csvColumns.length < 1) {
-          toast.error("No columns found in the csv file");
+          toast.error(t("noColumns"));
           return;
         }
 
@@ -94,7 +92,7 @@ export const UploadEmailCsv = ({
         );
 
         if (!emailsColumn) {
-          toast.error("No valid emails found in the csv file");
+          toast.error(t("noEmails"));
           return;
         }
 
@@ -118,7 +116,7 @@ export const UploadEmailCsv = ({
     >
       <FileInput className="outline-dashed outline-1 outline-white">
         <div className="flex items-center justify-center flex-col pt-3 pb-4 w-full ">
-          <FileSvgDraw />
+          <FileSvgDraw message={t("message")} />
         </div>
       </FileInput>
       <FileUploaderContent>
@@ -134,5 +132,3 @@ export const UploadEmailCsv = ({
     </FileUploader>
   );
 };
-
-export default UploadEmailCsv;

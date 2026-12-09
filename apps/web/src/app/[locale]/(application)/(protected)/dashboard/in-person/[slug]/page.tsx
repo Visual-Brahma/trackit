@@ -1,12 +1,12 @@
 import {
+  InPersonAttendeesTable,
   InPersonEventAttendanceReportParticipant,
-  inPersonEventAttendanceReportParticipantsTableColumns,
 } from "@/components/dashboard/in-person/attendees-table";
-import ListTable from "@/components/dashboard/table";
 import { UnAuthenticatedUserError } from "@/components/errors/unauthenticated";
 import { dbClient } from "@/lib/db/db_client";
 import { getServerSession } from "next-auth";
 import InPersonEventInfo from "./info";
+import { getTranslations } from "next-intl/server";
 
 export default async function InPersonEventAttendanceReportPage({
   params: { slug },
@@ -19,6 +19,8 @@ export default async function InPersonEventAttendanceReportPage({
   if (!email) {
     return <UnAuthenticatedUserError />;
   }
+
+  const t = await getTranslations("InPerson.public");
 
   const inPersonEvent = await dbClient
     .selectFrom("InPersonEvent")
@@ -51,7 +53,7 @@ export default async function InPersonEventAttendanceReportPage({
     .executeTakeFirst();
 
   if (!inPersonEvent) {
-    return <div>Event not found</div>;
+    return <div>{t("notFound")}</div>;
   }
 
   const attendees = await dbClient
@@ -76,9 +78,8 @@ export default async function InPersonEventAttendanceReportPage({
         />
       </div>
 
-      <ListTable<InPersonEventAttendanceReportParticipant>
-        data={attendees}
-        columns={inPersonEventAttendanceReportParticipantsTableColumns}
+      <InPersonAttendeesTable
+        data={attendees as InPersonEventAttendanceReportParticipant[]}
       />
     </>
   );

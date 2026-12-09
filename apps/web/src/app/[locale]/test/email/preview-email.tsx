@@ -8,6 +8,7 @@ import {
   SelectItem,
   SelectValue,
 } from "@repo/ui/select";
+import { useTranslations } from "next-intl";
 
 const PreviewEmailTemplate = ({
   emailTemplates,
@@ -15,6 +16,7 @@ const PreviewEmailTemplate = ({
   emailTemplates: { id: string; name: string; email: string }[];
 }) => {
   const [email, setEmail] = useState<string>("");
+  const t = useTranslations("Test");
 
   const handleSelectChange = (value: string) => {
     const selectedEmailTemplate = emailTemplates.find(
@@ -30,7 +32,7 @@ const PreviewEmailTemplate = ({
       <div>
         <Select onValueChange={handleSelectChange}>
           <SelectTrigger>
-            <SelectValue placeholder="Select an email template to display" />
+            <SelectValue placeholder={t("selectTemplate")} />
           </SelectTrigger>
           <SelectContent>
             {emailTemplates.map((emailTemplate) => (

@@ -8,19 +8,31 @@ import { Badge } from "@repo/ui/badge";
 import { buttonVariants } from "@repo/ui/button";
 import { TypographyP } from "@repo/ui/typography";
 import { PlusIcon } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
 
-export const metadata: Metadata = {
-  title: "Trackit - In-Person event check-In",
-  description: "In-Person event check-In Link",
-};
+export async function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: Locale };
+}): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("inPersonTitle"),
+    description: t("inPersonDescription"),
+  };
+}
 
 export default async function InPersonEventAttendancePublicPage({
-  params: { slug },
+  params: { slug, locale },
 }: {
-  params: { slug: string };
+  params: { slug: string; locale: Locale };
 }) {
+  const t = await getTranslations({ locale, namespace: "InPerson.public" });
+
   const event = await dbClient
     .selectFrom("InPersonEvent")
     .select([
@@ -79,15 +91,11 @@ export default async function InPersonEventAttendancePublicPage({
             <p className="font-display text-2xl font-bold drop-shadow-sm md:text-3xl">
               Trackit{" "}
             </p>
-            <Badge className={`ml-2 rounded-xl`}>In-Person Events</Badge>
+            <Badge className={`ml-2 rounded-xl`}>{t("badge")}</Badge>
           </Link>
         </div>
         <blockquote className="mt-auto">
-          <TypographyP>
-            &ldquo;Go beyond the headcount: Trackit tracks attendance for
-            in-person events. Gain valuable insights and manage your event
-            seamlessly – all with Trackit.&rdquo;
-          </TypographyP>
+          <TypographyP>&ldquo;{t("quote")}&rdquo;</TypographyP>
         </blockquote>
       </div>
       <div className="flex-1">
@@ -101,7 +109,7 @@ export default async function InPersonEventAttendancePublicPage({
               <p className="font-display text-2xl font-bold drop-shadow-sm md:text-3xl">
                 Trackit{" "}
               </p>
-              <Badge className={`ml-2 rounded-xl`}>In-Person Events</Badge>
+              <Badge className={`ml-2 rounded-xl`}>{t("badge")}</Badge>
             </Link>
             <div className="hidden sm:flex items-center justify-center gap-1">
               <Link
@@ -109,7 +117,7 @@ export default async function InPersonEventAttendancePublicPage({
                 className={buttonVariants({ variant: "default" })}
               >
                 <PlusIcon className="mr-2 h-4 w-4" />
-                Create your event
+                {t("createEvent")}
               </Link>
             </div>
           </div>

@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "postinstall": "pnpm prisma migrate deploy",
+    "postinstall": "prisma generate && pnpm prisma migrate deploy",
+    "prebuild": "prisma generate",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test:i18n": "node scripts/check-messages.mjs",
     "prisma": "dotenv -e .env.local prisma"
   },
   "packageManager": "pnpm@8.0.0",
@@ -30,6 +32,7 @@
     "mic-check": "^1.1.0",
     "next": "14.0.4",
     "next-auth": "^4.24.5",
+    "next-intl": "3.26.5",
     "next-qrcode": "^2.5.1",
     "next-themes": "^0.2.1",
     "next13-progressbar": "^1.2.1",

@@ -59,6 +59,44 @@ export const setUserName = async (name: string, email: string) => {
   }
 };
 
+export const syncUserPreferences = async () => {
+  const session = await getServerSession();
+  const email = session?.user?.email;
+  if (!email) {
+    return null;
+  }
+
+  const profile = await fetchUserProfile(email);
+  if (!profile) {
+    return null;
+  }
+
+  const locale = (routing.locales.includes(profile.locale as Locale)
+    ? profile.locale
+    : routing.defaultLocale) as Locale;
+
+  let timeZone = "UTC";
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: profile.timeZone });
+    timeZone = profile.timeZone;
+  } catch {
+    // Keep UTC when the stored zone is invalid.
+  }
+
+  cookies().set(LOCALE_COOKIE, locale, {
+    path: "/",
+    maxAge: COOKIE_MAX_AGE,
+    sameSite: "lax",
+  });
+  cookies().set(TIME_ZONE_COOKIE, timeZone, {
+    path: "/",
+    maxAge: COOKIE_MAX_AGE,
+    sameSite: "lax",
+  });
+
+  return { locale, timeZone };
+};
+
 export const setUserLocale = async (locale: string) => {
   if (!routing.locales.includes(locale as Locale)) {
     return false;

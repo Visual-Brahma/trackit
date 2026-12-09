@@ -17,7 +17,7 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { Provider } from "@/components/layout/providers";
 import { TidioUserInfo } from "@/components/layout/tidio";
-import { TimeZoneSync } from "@/components/layout/time-zone-sync";
+import { PreferencesSync } from "@/components/layout/preferences-sync";
 import { routing, type Locale } from "@/i18n/routing";
 // import HackathonBanner from "@/components/hackathon-banner";
 
@@ -86,7 +86,7 @@ export default async function RootLayout({
         />
         <Analytics />
         <SpeedInsights />
-        <TimeZoneSync />
+        <PreferencesSync />
       </body>
     </html>
   );

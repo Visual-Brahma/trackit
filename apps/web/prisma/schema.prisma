@@ -28,6 +28,8 @@ model User {
   emailVerified          DateTime?
   image                  String?
   newsletter             Boolean                 @default(true)
+  locale                 String                  @default("en")
+  timeZone               String                  @default("UTC")
   accounts               Account[]
   sessions               Session[]
   groupsJoined           GroupMember[]

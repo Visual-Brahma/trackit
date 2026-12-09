@@ -1,7 +1,6 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
 import { useTransition } from "react";
 import {
   Select,
@@ -19,13 +18,11 @@ export function LocaleSwitcher({ className }: { className?: string }) {
   const t = useTranslations("LanguageSwitcher");
   const pathname = usePathname();
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
   const handleChange = (value: string) => {
     const nextLocale = value as Locale;
-    const query = searchParams.toString();
-    const href = query ? `${pathname}?${query}` : pathname;
+    const href = `${pathname}${window.location.search}${window.location.hash}`;
 
     startTransition(() => {
       router.replace(href, { locale: nextLocale });

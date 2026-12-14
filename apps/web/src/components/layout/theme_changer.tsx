@@ -5,24 +5,26 @@ import { LaptopIcon } from "lucide-react";
 import { Button } from "@repo/ui/button";
 import { SunIcon, MoonIcon } from "@/components/icons";
 import { cn } from "@repo/ui/utils";
+import { useTranslations } from "next-intl";
 
 const ThemeSelector = ({ extended, className }: ThemeChangerProps) => {
   const { theme, setTheme } = useTheme();
+  const t = useTranslations("Theme");
 
   const themes = [
     {
       icon: <MoonIcon />,
-      name: "Dark",
+      name: t("dark"),
       value: "dark",
     },
     {
       icon: <SunIcon />,
-      name: "Light",
+      name: t("light"),
       value: "light",
     },
     {
       icon: <LaptopIcon />,
-      name: "System",
+      name: t("system"),
       value: "system",
     },
   ];

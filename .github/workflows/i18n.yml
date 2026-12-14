@@ -1,0 +1,28 @@
+name: i18n
+
+on:
+  pull_request:
+  push:
+    branches: [main, feat/i18n]
+
+jobs:
+  messages-and-types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 8.9.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      # The app's postinstall runs Prisma migrations, which need a database.
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - run: pnpm --filter web test:i18n
+
+      - run: pnpm --filter web exec tsc --noEmit

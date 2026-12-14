@@ -1,16 +1,10 @@
-import { formatDatetime, formatTime } from "@/lib/utils/format";
 import { Table, TableBody, TableCell, TableRow } from "@repo/ui/table";
+import { getFormatter, getTranslations } from "next-intl/server";
+import type { AttendanceReportInfoProps } from "./types";
 
-export interface AttendanceReportInfoProps {
-  meetcode: string;
-  date: Date;
-  startTimestamp: Date;
-  endTimestamp: Date;
-  duration: string;
-  participantsCount: number;
-}
+export type { AttendanceReportInfoProps };
 
-export const AttendanceReportInfo = ({
+export const AttendanceReportInfo = async ({
   meetcode,
   date,
   startTimestamp,
@@ -18,32 +12,51 @@ export const AttendanceReportInfo = ({
   duration,
   participantsCount,
 }: AttendanceReportInfoProps) => {
+  const t = await getTranslations("Reports");
+  const format = await getFormatter();
+
   return (
     <div className="max-w-sm mt-6">
       <Table>
         <TableBody>
           <TableRow>
-            <TableCell className="font-medium">Meetcode</TableCell>
+            <TableCell className="font-medium">{t("infoMeetcode")}</TableCell>
             <TableCell>{meetcode}</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Date</TableCell>
-            <TableCell>{formatDatetime(date) || "-"}</TableCell>
+            <TableCell className="font-medium">{t("infoDate")}</TableCell>
+            <TableCell>
+              {format.dateTime(date, {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })}
+            </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Start Time</TableCell>
-            <TableCell>{formatTime(startTimestamp)}</TableCell>
+            <TableCell className="font-medium">{t("infoStartTime")}</TableCell>
+            <TableCell>
+              {format.dateTime(startTimestamp, {
+                hour: "numeric",
+                minute: "numeric",
+              })}
+            </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">End Time</TableCell>
-            <TableCell>{formatTime(endTimestamp)}</TableCell>
+            <TableCell className="font-medium">{t("infoEndTime")}</TableCell>
+            <TableCell>
+              {format.dateTime(endTimestamp, {
+                hour: "numeric",
+                minute: "numeric",
+              })}
+            </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Duration</TableCell>
+            <TableCell className="font-medium">{t("infoDuration")}</TableCell>
             <TableCell>{duration}</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Participants</TableCell>
+            <TableCell className="font-medium">{t("infoParticipants")}</TableCell>
             <TableCell>{participantsCount}</TableCell>
           </TableRow>
         </TableBody>

@@ -1,84 +1,62 @@
-export const formatDatetime = (date: Date): string | null => {
-  try {
-    if (!isNaN(date.getTime())) {
-      const formattedDate = date.toLocaleDateString("en-US", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      });
+export type DurationUnit = "year" | "day" | "hour" | "minute" | "second";
 
-      return formattedDate;
-    } else {
-      throw new Error("Invalid datetime string format");
-    }
-  } catch (error) {
-    console.error("Error formatting datetime:", error);
-    return null;
-  }
+export type DurationPart = {
+  unit: DurationUnit;
+  value: number;
 };
 
-export const formatTime = (date: Date | string): string => {
-  const format = new Intl.DateTimeFormat("en-US", {
+const toDate = (date: Date | string): Date => {
+  if (date instanceof Date) return date;
+  if (date.includes("T")) return new Date(date);
+
+  const [hours = 0, minutes = 0, seconds = 0] = date.split(":").map(Number);
+  return new Date(Date.UTC(1970, 0, 1, hours, minutes, seconds));
+};
+
+export const formatTime = (
+  date: Date | string,
+  locale: string,
+  timeZone?: string,
+): string => {
+  const isTimeOnly = typeof date === "string" && !date.includes("T");
+  const value = toDate(date);
+
+  return new Intl.DateTimeFormat(locale, {
     hour: "numeric",
     minute: "numeric",
-    hour12: true,
-  });
-
-  if (typeof date === "string") {
-    const today = new Date();
-    date = new Date(
-      today.getFullYear(),
-      today.getMonth(),
-      today.getDate(),
-      parseInt(date.split(":")[0]!),
-      parseInt(date.split(":")[1]!),
-      parseInt(date.split(":")[2]!),
-    );
-  }
-
-  return format.format(date);
+    timeZone: isTimeOnly ? "UTC" : timeZone,
+  }).format(value);
 };
 
-export const getDurationBetweenDates = (date1: Date, date2: Date) => {
+export const getDurationParts = (
+  date1: Date,
+  date2: Date,
+): { parts: DurationPart[]; seconds: number } => {
   const difference = Math.abs(date2.getTime() - date1.getTime());
-
   const seconds = Math.floor(difference / 1000);
   const minutes = Math.floor(seconds / 60);
   const hours = Math.floor(minutes / 60);
   const days = Math.floor(hours / 24);
   const years = Math.floor(days / 365);
 
-  // Build the human-readable string
-  let durationString = "";
+  const parts: DurationPart[] = [];
   if (years > 0) {
-    durationString += `${years} year${years > 1 ? "s" : ""}`;
-    if (days % 365 > 0) {
-      durationString += `, ${days % 365} day${days % 365 > 1 ? "s" : ""}`;
-    }
+    parts.push({ unit: "year", value: years });
+    if (days % 365 > 0) parts.push({ unit: "day", value: days % 365 });
   } else if (days > 0) {
-    durationString += `${days} day${days > 1 ? "s" : ""}`;
-    if (hours % 24 > 0) {
-      durationString += `, ${hours % 24} hour${hours % 24 > 1 ? "s" : ""}`;
-    }
+    parts.push({ unit: "day", value: days });
+    if (hours % 24 > 0) parts.push({ unit: "hour", value: hours % 24 });
   } else if (hours > 0) {
-    durationString += `${hours} hour${hours > 1 ? "s" : ""}`;
-    if (minutes % 60 > 0) {
-      durationString += `, ${minutes % 60} minute${
-        minutes % 60 > 1 ? "s" : ""
-      }`;
-    }
+    parts.push({ unit: "hour", value: hours });
+    if (minutes % 60 > 0) parts.push({ unit: "minute", value: minutes % 60 });
   } else if (minutes > 0) {
-    durationString += `${minutes} minute${minutes > 1 ? "s" : ""}`;
-    if (seconds % 60 > 0) {
-      durationString += `, ${seconds % 60} second${
-        seconds % 60 > 1 ? "s" : ""
-      }`;
-    }
+    parts.push({ unit: "minute", value: minutes });
+    if (seconds % 60 > 0) parts.push({ unit: "second", value: seconds % 60 });
   } else {
-    durationString = `${seconds} second${seconds > 1 ? "s" : ""}`;
+    parts.push({ unit: "second", value: seconds });
   }
 
-  return [durationString, seconds] as const;
+  return { parts, seconds };
 };
 
 export const extractMeetCodeFromLink = (url: string): string => {

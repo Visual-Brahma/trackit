@@ -28,6 +28,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function ListTable<T>({
   data,
@@ -36,6 +37,7 @@ export default function ListTable<T>({
   data: T[];
   columns: ColumnDef<T>[];
 }) {
+  const t = useTranslations("Table");
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
@@ -67,7 +69,7 @@ export default function ListTable<T>({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="ml-auto">
-              Columns <ChevronDownIcon className="ml-2 h-4 w-4" />
+              {t("columns")} <ChevronDownIcon className="ml-2 h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -84,7 +86,9 @@ export default function ListTable<T>({
                       column.toggleVisibility(!!value)
                     }
                   >
-                    {column.id}
+                    {t.has(`ids.${column.id}` as never)
+                      ? t(`ids.${column.id}` as never)
+                      : column.id}
                   </DropdownMenuCheckboxItem>
                 );
               })}
@@ -134,7 +138,7 @@ export default function ListTable<T>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}
@@ -143,8 +147,10 @@ export default function ListTable<T>({
       </div>
       <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-end space-x-2 gap-2 py-4">
         <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
+          {t("selected", {
+            selected: table.getFilteredSelectedRowModel().rows.length,
+            total: table.getFilteredRowModel().rows.length,
+          })}
         </div>
         <div className="space-x-2">
           <Button
@@ -153,7 +159,7 @@ export default function ListTable<T>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            Previous
+            {t("previous")}
           </Button>
           <Button
             variant="outline"
@@ -161,7 +167,7 @@ export default function ListTable<T>({
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            Next
+            {t("next")}
           </Button>
         </div>
       </div>

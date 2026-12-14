@@ -1,41 +1,54 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
+import createMiddleware from "next-intl/middleware";
 import environmentVariables from "./config/environment";
+import { routing, type Locale } from "./i18n/routing";
+
+const intlMiddleware = createMiddleware(routing);
+const localePrefix = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);
+
+const isProtectedPath = (pathname: string) =>
+  pathname.startsWith("/dashboard") ||
+  pathname === "/g" ||
+  pathname.startsWith("/g/") ||
+  pathname === "/save-report";
 
 export async function middleware(req: NextRequest) {
-  const res = NextResponse.next();
+  const intlResponse = intlMiddleware(req);
+  if (intlResponse.headers.get("location")) {
+    return intlResponse;
+  }
 
   const session = await getToken({
     req,
     secret: environmentVariables.auth.nextAuthSecret,
   });
 
-  // if (process.env.NODE_ENV==='development') {
-  //     console.log('session', session);
-  // }
-  // if user is not signed in and the current path is not / redirect the user to /
-  if (
-    !session?.email &&
-    (req.nextUrl.pathname.startsWith("/dashboard") ||
-      req.nextUrl.pathname.startsWith("/g") ||
-      req.nextUrl.pathname === "/save-report")
-  ) {
+  const pathname = req.nextUrl.pathname;
+  const locale = (pathname.match(localePrefix)?.[1] ?? routing.defaultLocale) as Locale;
+  const barePathname = pathname.replace(localePrefix, "") || "/";
+
+  if (!session?.email && isProtectedPath(barePathname)) {
+    const callbackUrl = `${pathname}${req.nextUrl.search}`;
     return NextResponse.redirect(
       new URL(
-        "/api/auth/signin?callback=" + encodeURIComponent(req.nextUrl.pathname),
+        `/api/auth/signin?callbackUrl=${encodeURIComponent(callbackUrl)}`,
         req.url,
       ),
     );
   }
 
-  // if user is signed in and the current path is / redirect the user to /dashboard
-  if (session?.email && req.nextUrl.pathname === "/") {
-    return NextResponse.redirect(new URL("/dashboard", req.url));
+  if (session?.email && barePathname === "/") {
+    const destination =
+      locale === routing.defaultLocale ? "/dashboard" : `/${locale}/dashboard`;
+    return NextResponse.redirect(new URL(destination, req.url));
   }
 
-  return res;
+  return intlResponse;
 }
 
 export const config = {
-  matcher: ["/", "/dashboard/:path*", "/g/:path*", "/save-report"],
+  matcher: [
+    "/((?!api|_next|_vercel|mac/|view-attendance-report/|.*\\..*).*)",
+  ],
 };

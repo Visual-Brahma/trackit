@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
 
 import { cn } from "@repo/ui/utils";
 import { buttonVariants } from "@repo/ui/button";
@@ -12,6 +12,8 @@ import { ArrowUpCircleIcon, CoffeeIcon, LogOutIcon } from "lucide-react";
 import { Badge } from "@repo/ui/badge";
 import ThemeSelector from "@/components/layout/theme_changer";
 import Logo from "@/components/logo";
+import { useTranslations } from "next-intl";
+import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 
 export interface SidebarNavProps extends HTMLAttributes<HTMLElement> {
   itemGroups: {
@@ -38,6 +40,7 @@ export function SidebarNav({
   ...props
 }: SidebarNavProps) {
   const pathname = usePathname();
+  const t = useTranslations("Navigation");
 
   return (
     <nav className={cn("flex-col space-y-1 p-4", className)} {...props}>
@@ -104,14 +107,15 @@ export function SidebarNav({
         ))}
       </div>
 
-      <ThemeSelector className="mx-4 mt-8" extended />
+      <LocaleSwitcher className="mx-4 mt-8 w-[calc(100%-2rem)]" />
+      <ThemeSelector className="mx-4 mt-2" extended />
 
       <div className="self-end p-2">
         <Card className="backdrop-blur-xl my-6 bg-secondary w-full mx-2">
           <CardContent className="p-4 flex flex-col items-center justify-center space-y-2">
             <ArrowUpCircleIcon className="h-8 w-8" />
             <p className="text-sm text-center font-semibold">
-              Loving Trackit? Help us grow by buying us a coffee.
+              {t("lovingTrackit")}
             </p>
 
             <a
@@ -119,16 +123,16 @@ export function SidebarNav({
               className={buttonVariants()}
             >
               <CoffeeIcon className="mr-2 h-4 w-4" />
-              Buy a Coffee
+              {t("buyCoffee")}
             </a>
           </CardContent>
         </Card>
 
         <Button asChild className="bg-red-500 hover:bg-red-300 text-white">
-          <Link href="/api/auth/signout" className="ml-2 w-full">
+          <a href="/api/auth/signout" className="ml-2 w-full">
             <LogOutIcon className="mr-2 h-4 w-4" />
-            Logout
-          </Link>
+            {t("logout")}
+          </a>
         </Button>
       </div>
     </nav>

@@ -5,9 +5,11 @@ import { dbClient } from "@/lib/db/db_client";
 import EmailProvider from "next-auth/providers/email";
 import environmentVariables from "@/config/environment";
 import { render } from "@react-email/render";
+import { cookies, headers } from "next/headers";
 import MagicLinkEmail from "@/emails/magic-link-email";
 import { plunk } from "@/emails";
 import { appName } from "../constants/brand";
+import { getEmailTranslator, resolveLocale } from "@/i18n/email-translator";
 
 export const authOptions: NextAuthOptions = {
   adapter: KyselyAdapter(dbClient),
@@ -25,14 +27,23 @@ export const authOptions: NextAuthOptions = {
         const { host } = new URL(url);
 
         const escapedHost = host.replace(/\./g, "&#8203;.");
+        const cookieLocale = cookies().get("NEXT_LOCALE")?.value;
+        const acceptLanguage = headers()
+          .get("accept-language")
+          ?.split(",")[0]
+          ?.trim();
+        const locale = resolveLocale(cookieLocale ?? acceptLanguage);
+        const { t } = getEmailTranslator(locale);
 
-        const html = render(MagicLinkEmail({ url, host: escapedHost }));
+        const html = render(
+          MagicLinkEmail({ url, host: escapedHost, locale }),
+        );
 
         await plunk.send({
           name: "Trackit",
           from: "trackit@visualbrahma.tech",
           to: identifier,
-          subject: `Your ${appName} Login Link`,
+          subject: t("magicLinkSubject", { appName }),
           body: html,
         });
       },

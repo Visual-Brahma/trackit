@@ -1,0 +1,86 @@
+import {
+  InPersonAttendeesTable,
+  InPersonEventAttendanceReportParticipant,
+} from "@/components/dashboard/in-person/attendees-table";
+import { UnAuthenticatedUserError } from "@/components/errors/unauthenticated";
+import { dbClient } from "@/lib/db/db_client";
+import { getServerSession } from "next-auth";
+import InPersonEventInfo from "./info";
+import { getTranslations } from "next-intl/server";
+
+export default async function InPersonEventAttendanceReportPage({
+  params: { slug },
+}: {
+  params: { slug: string };
+}) {
+  const session = await getServerSession();
+  const email = session?.user?.email;
+
+  if (!email) {
+    return <UnAuthenticatedUserError />;
+  }
+
+  const t = await getTranslations("InPerson.public");
+
+  const inPersonEvent = await dbClient
+    .selectFrom("InPersonEvent")
+    .select([
+      "id",
+      "slug",
+      "name",
+      "date",
+      "startTime",
+      "endTime",
+      "venue",
+      "allowedEmailDomains",
+    ])
+    .where((eb) =>
+      eb.and([
+        eb("slug", "=", slug),
+        eb("groupId", "in", (eb) =>
+          eb
+            .selectFrom("GroupMember")
+            .select("GroupMember.groupId")
+            .where("GroupMember.userId", "=", (eb) =>
+              eb
+                .selectFrom("User")
+                .select("User.id")
+                .where("User.email", "=", email),
+            ),
+        ),
+      ]),
+    )
+    .executeTakeFirst();
+
+  if (!inPersonEvent) {
+    return <div>{t("notFound")}</div>;
+  }
+
+  const attendees = await dbClient
+    .selectFrom("InPersonEventAttendee")
+    .innerJoin("User", "User.id", "InPersonEventAttendee.userId")
+    .select([
+      "User.email",
+      "User.name",
+      "User.image",
+      "checkInTime",
+      "registrationTime",
+    ])
+    .where("InPersonEventAttendee.eventId", "=", inPersonEvent.id)
+    .execute();
+
+  return (
+    <>
+      <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
+        <InPersonEventInfo
+          event={{ attendeesCount: attendees.length, ...inPersonEvent }}
+          downloadData={attendees}
+        />
+      </div>
+
+      <InPersonAttendeesTable
+        data={attendees as InPersonEventAttendanceReportParticipant[]}
+      />
+    </>
+  );
+}

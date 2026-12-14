@@ -1,0 +1,443 @@
+{
+  "Metadata": {
+    "title": "Trackit - Rastreador de presença para Google Meet",
+    "description": "Conheça o Trackit, a extensão definitiva para rastrear presença no Google Meet. O Trackit elimina o trabalho manual de registrar presença com relatórios detalhados de quem participou e por quanto tempo. Com instalação fácil e integração com o Google Meet, você começa a rastrear presença imediatamente. Diga adeus ao registro manual e tenha relatórios sem esforço. Experimente agora e simplifique suas reuniões virtuais!",
+    "keywords": ["trackit", "visual brahma", "presença", "google meet"],
+    "inPersonTitle": "Trackit - Check-in para eventos presenciais",
+    "inPersonDescription": "Link de check-in para evento presencial",
+    "inPersonKeywords": ["trackit", "visual brahma", "presença", "google meet", "eventos offline", "evento presencial"]
+  },
+  "Common": {
+    "view": "Ver",
+    "share": "Compartilhar",
+    "download": "Baixar",
+    "delete": "Excluir",
+    "cancel": "Cancelar",
+    "create": "Criar",
+    "or": "Ou",
+    "all": "Todos",
+    "notCheckedIn": "Sem check-in",
+    "linkCopied": "Link copiado para a área de transferência",
+    "reportSaved": "Relatório salvo com sucesso.",
+    "loading": "Carregando...",
+    "tryNow": "Experimentar",
+    "csv": "Baixar (.csv)",
+    "pdf": "Baixar (.pdf)",
+    "units": {
+      "year": "{count, plural, one {# ano} other {# anos}}",
+      "day": "{count, plural, one {# dia} other {# dias}}",
+      "hour": "{count, plural, one {# hora} other {# horas}}",
+      "minute": "{count, plural, one {# minuto} other {# minutos}}",
+      "second": "{count, plural, one {# segundo} other {# segundos}}"
+    }
+  },
+  "Navigation": {
+    "general": "Geral",
+    "dashboard": "Painel",
+    "groups": "Grupos",
+    "inPerson": "Presencial",
+    "reports": "Relatórios",
+    "notes": "Notas",
+    "settings": "Configurações",
+    "helpSupport": "Ajuda e suporte",
+    "docs": "Documentação",
+    "contactUs": "Fale conosco",
+    "feedback": "Feedback",
+    "new": "Novo",
+    "comingSoon": "Em breve",
+    "logout": "Sair",
+    "buyCoffee": "Pague um café",
+    "lovingTrackit": "Gostando do Trackit? Ajude-nos a crescer pagando um café.",
+    "getStarted": "Começar"
+  },
+  "Footer": {
+    "rights": "© {year} Trackit. Todos os direitos reservados.",
+    "privacy": "Política de privacidade",
+    "guide": "Guia",
+    "feedback": "Feedback",
+    "contribute": "Contribuir",
+    "donate": "Doar",
+    "contactUs": "Fale conosco"
+  },
+  "LanguageSwitcher": {
+    "label": "Idioma",
+    "en": "English",
+    "ptBR": "Português (Brasil)"
+  },
+  "Theme": {
+    "dark": "Escuro",
+    "light": "Claro",
+    "system": "Sistema"
+  },
+  "Auth": {
+    "signIn": "Entrar agora",
+    "magicLinkSubject": "Seu link de acesso ao {appName}",
+    "magicLinkPreview": "Seu link de acesso para entrar no {appName}",
+    "magicLinkHeading": "Seu link de acesso",
+    "magicLinkWelcome": "Boas-vindas ao {appName}!",
+    "magicLinkInstructions": "Clique no link mágico abaixo para entrar na sua conta.",
+    "magicLinkButton": "Entrar",
+    "magicLinkCopy": "ou copie e cole esta URL no seu navegador:",
+    "magicLinkFooter": "Você está recebendo este e-mail porque você ou outra pessoa quer entrar no {appName}. Se você não esperava este e-mail, pode ignorá-lo. Se estiver preocupado com a segurança da sua conta, responda a este e-mail para falar conosco."
+  },
+  "Marketing": {
+    "Home": {
+      "badge": "Apresentando Eventos Presenciais",
+      "title": "O rastreador de presença que você vai gostar de usar",
+      "subtitle": "Rastreie automaticamente a presença nas suas reuniões do Google Meet e receba relatórios detalhados de quem participou e por quanto tempo.",
+      "subtitleSecondary": "Agora com gestão de check-in para eventos presenciais.",
+      "features": {
+        "automaticTitle": "Totalmente automático",
+        "automaticDescription": "Tudo é feito automaticamente para você. Basta instalar a extensão do Trackit e relaxar.",
+        "secureTitle": "Seguro",
+        "secureDescription": "Estamos trabalhando com muita seriedade para proteger seus dados.",
+        "inPersonTitle": "Eventos presenciais",
+        "inPersonDescription": "Gestão fácil de check-in para eventos presenciais.",
+        "reportTitle": "Relatório detalhado",
+        "reportDescription": "Receba um relatório detalhado de presença para cada videochamada do Google Meet.",
+        "historyTitle": "Histórico de presença",
+        "historyDescription": "Todos os seus relatórios de presença ficam armazenados com segurança no nosso banco de dados. Você pode acessá-los a qualquer momento.",
+        "controlTitle": "Controle total",
+        "controlDescription": "Você tem acesso total a todos os seus dados salvos no nosso banco de dados."
+      },
+      "automaticSectionTitle": "Totalmente automático",
+      "automaticSectionDescription": "Basta instalar a extensão e nós cuidamos do resto. Toda vez que você entrar em uma reunião do Google Meet, começaremos a rastrear a presença automaticamente.",
+      "chromeAlt": "Extensão do Chrome",
+      "reportAlt": "Relatório de presença",
+      "reportSectionTitle": "Relatório de presença detalhado",
+      "reportSectionDescription": "Veja os detalhes do horário de entrada de cada participante, a duração total da presença e muitos outros recursos que estão por vir.",
+      "ctaTitle": "Comece a usar o Trackit hoje",
+      "ctaDescription": "O Trackit oferece insights profundos sobre a presença em aulas online com ótimas ferramentas de análise."
+    },
+    "InPerson": {
+      "title": "Trackit - Check-in para eventos presenciais sem complicação",
+      "description": "Apresentando o check-in para eventos presenciais do Trackit. Rastreie a presença nos seus eventos presenciais com facilidade. Receba relatórios detalhados de quem participou, quando e de onde.",
+      "keywords": ["trackit", "visual brahma", "presença", "google meet", "eventos offline", "evento presencial"],
+      "badge": "Apresentando Eventos Presenciais",
+      "heading": "Check-in fácil para eventos presenciais",
+      "subtitle": "Rastreie a presença nos seus eventos presenciais com facilidade. Receba relatórios detalhados dos seus eventos.",
+      "createEvent": "Criar um evento",
+      "features": {
+        "checkInTitle": "Check-in fácil",
+        "checkInDescription": "Basta escanear o QR code do participante para fazer o check-in nos seus eventos presenciais.",
+        "secureTitle": "Seguro",
+        "secureDescription": "Estamos trabalhando com muita seriedade para proteger seus dados.",
+        "domainsTitle": "Restringir domínios de e-mail",
+        "domainsDescription": "Você pode restringir os domínios de e-mail dos participantes. Assim, apenas participantes com os domínios informados podem fazer check-in no evento.",
+        "reportTitle": "Relatório detalhado",
+        "reportDescription": "Receba um relatório detalhado de presença dos seus eventos presenciais.",
+        "historyTitle": "Histórico de presença",
+        "historyDescription": "Todos os seus relatórios de presença ficam armazenados com segurança no nosso banco de dados. Você pode acessá-los a qualquer momento.",
+        "controlTitle": "Controle total",
+        "controlDescription": "Você tem acesso total a todos os seus dados salvos no nosso banco de dados."
+      },
+      "ctaTitle": "Comece a usar o Trackit hoje",
+      "ctaDescription": "O Trackit oferece insights profundos sobre a presença em aulas online e eventos presenciais com ótimas ferramentas de análise."
+    },
+    "Guide": {
+      "howToTitle": "Como usar o Trackit",
+      "steps": "1. Adicione a extensão do Trackit ao seu navegador favorito pela página inicial do site do Trackit.\n2. Cadastre-se no site do Trackit.\n3. Aproveite sua reunião sem se preocupar com a presença.\n4. Quando a reunião terminar, mostraremos o relatório de presença automaticamente.",
+      "fixErrorsTitle": "Como corrigir erros",
+      "fixErrorsDescription": "Neste vídeo, expliquei como a extensão funciona e como corrigir vários erros que podem ocorrer.",
+      "howToVideoTitle": "Como usar o Trackit: rastreador de presença do Google Meet",
+      "fixErrorsVideoTitle": "Caçando bugs: corrigindo erros no Trackit"
+    },
+    "Privacy": {
+      "title": "Política de privacidade",
+      "intro": "Nossa extensão usa o armazenamento local do navegador para guardar os dados da reunião. Eles ficam armazenados até você entrar no nosso site. Para usuários autenticados, a presença é armazenada em um banco de dados seguro. Registramos apenas o nome dos participantes, o horário de entrada, por quanto tempo estiveram presentes e quando saíram da reunião. Não compartilhamos seus dados com ninguém. Você tem controle total sobre todos os seus dados.",
+      "inPersonTitle": "Eventos presenciais",
+      "inPersonCamera": "Para fazer o check-in de um usuário em um evento presencial, os organizadores precisam permitir o acesso à câmera do dispositivo. Isso é usado apenas para fazer o check-in dos usuários no evento e não tem nenhuma outra finalidade.",
+      "inPersonEmail": "Em eventos presenciais, o endereço de e-mail dos participantes é compartilhado com o organizador do evento. Ao fazer check-in em um evento, você concorda em compartilhar seu endereço de e-mail com o organizador."
+    },
+    "Contact": {
+      "title": "Fale conosco",
+      "description": "Você pode falar conosco a qualquer momento pelo e-mail {email}.",
+      "chatNow": "Conversar agora"
+    }
+  },
+  "Dashboard": {
+    "title": "Painel",
+    "welcome": "Boas-vindas👋, {name}",
+    "tryFeatures": "Experimente os novos recursos do Trackit",
+    "featureInPersonTitle": "Eventos presenciais",
+    "featureInPersonDescription": "Check-in fácil para seus eventos presenciais. Crie links de presença e acompanhe a presença.",
+    "featureReportsTitle": "Relatórios de presença",
+    "featureReportsDescription": "Acompanhe sua presença e gere relatórios das suas reuniões e aulas.",
+    "featureGroupsTitle": "Grupos",
+    "featureGroupsDescription": "Crie grupos para sua turma, time ou organização e acompanhe reuniões e presença com mais eficiência."
+  },
+  "Reports": {
+    "title": "Relatórios de presença",
+    "description": "Veja, compartilhe e baixe seus relatórios de presença",
+    "meetCode": "Código do Meet",
+    "date": "Data",
+    "duration": "Duração",
+    "participants": "Participantes",
+    "viewReport": "Ver relatório",
+    "reportTitle": "Relatório de presença",
+    "reportDescription": "Seu relatório de presença contém o nome, o horário de entrada e o percentual de presença de todos os participantes.",
+    "tabReport": "Relatório",
+    "tabShare": "Compartilhar",
+    "tabInfo": "Informações",
+    "tabSettings": "Configurações",
+    "infoMeetcode": "Código do Meet",
+    "infoDate": "Data",
+    "infoStartTime": "Horário de início",
+    "infoEndTime": "Horário de término",
+    "infoDuration": "Duração",
+    "infoParticipants": "Participantes",
+    "copyLink": "Copiar link",
+    "downloadCsv": "Baixar (.csv)",
+    "downloadPdf": "Baixar (.pdf)",
+    "anyoneWithLink": "Qualquer pessoa com o link pode visualizar",
+    "share": "Compartilhar",
+    "shareError": "Não foi possível compartilhar o relatório",
+    "publicStatusError": "Não foi possível atualizar a visibilidade pública do relatório",
+    "deleteTitle": "Excluir",
+    "deleteWarning": "A exclusão de um relatório é um processo irreversível. Depois de excluir um relatório, ele não poderá ser recuperado.",
+    "deleteConfirmTitle": "Tem certeza absoluta?",
+    "deleteConfirmDescription": "Você está prestes a excluir este relatório. Isso não pode ser desfeito.",
+    "deleteSuccess": "Relatório excluído com sucesso.",
+    "deleteError": "Não foi possível excluir o relatório. Tente novamente mais tarde.",
+    "notFound": "Relatório não encontrado",
+    "participantsTable": {
+      "participantName": "Nome do participante",
+      "joinTime": "Horário de entrada",
+      "exitTime": "Horário de saída",
+      "attendancePercentage": "Percentual de presença"
+    },
+    "download": {
+      "participantName": "Nome do participante",
+      "joinTime": "Horário de entrada",
+      "exitTime": "Horário de saída",
+      "attendancePercentage": "Percentual de presença",
+      "title": "Relatório de presença do Trackit"
+    }
+  },
+  "InPerson": {
+    "layoutTitle": "Presença em eventos presenciais",
+    "layoutDescription": "Faça a chamada dos seus eventos presenciais.",
+    "createLink": "Criar link de presença",
+    "empty": "Você não tem links de presença para eventos presenciais. Vamos criar um.",
+    "table": {
+      "eventName": "Nome do evento",
+      "date": "Data",
+      "startTime": "Horário de início",
+      "endTime": "Horário de término",
+      "viewReport": "Ver relatório"
+    },
+    "attendeesTable": {
+      "participantName": "Nome do participante",
+      "email": "E-mail",
+      "checkInTime": "Horário do check-in"
+    },
+    "new": {
+      "title": "Criar link de presença",
+      "created": "Link de presença criado com sucesso",
+      "createError": "Não foi possível criar o link de presença",
+      "eventName": "Nome do evento",
+      "eventNamePlaceholder": "Nome do evento, ex.: 'Meetup de tecnologia'",
+      "venue": "Local",
+      "venuePlaceholder": "Local, ex.: 'Apple Park'",
+      "allowedDomains": "Domínios de e-mail permitidos",
+      "allowedDomainsDescription": "Apenas usuários com e-mails desses domínios poderão fazer check-in. Deixe vazio para permitir todos os domínios.",
+      "allowedEmails": "E-mails permitidos",
+      "allowedEmailsDescription": "Apenas usuários com esses e-mails poderão fazer check-in. Isso substitui os domínios permitidos. Deixe vazio para permitir qualquer pessoa.",
+      "createdCard": "Link de presença criado com sucesso."
+    },
+    "upload": {
+      "message": "Certifique-se de que há uma coluna com e-mails.",
+      "clickToUpload": "Clique para enviar",
+      "orDragAndDrop": "ou arraste e solte",
+      "selectFile": "Selecione um arquivo para enviar",
+      "extractError": "Erro ao extrair e-mails do arquivo. Certifique-se de que há uma coluna com e-mails.",
+      "noColumns": "Nenhuma coluna encontrada no arquivo CSV",
+      "noEmails": "Nenhum e-mail válido encontrado no arquivo CSV"
+    },
+    "scan": {
+      "instructions": "Clique no botão abaixo para escanear o QR code do participante. É necessário permitir o acesso à câmera para escanear o QR code.",
+      "button": "Escanear QR code",
+      "checkingIn": "Fazendo check-in",
+      "checkedIn": "Check-in realizado com sucesso",
+      "error": "Erro ao fazer check-in",
+      "permissionDenied": "A permissão para acessar a câmera foi negada. Permita o acesso à câmera para escanear o QR code.",
+      "browserNoCamera": "Parece que seu navegador não tem acesso à câmera. Permita o acesso à câmera para escanear o QR code.",
+      "cameraBusy": "Outros aplicativos ou abas do navegador podem estar usando a câmera. Feche os outros aplicativos ou abas e tente novamente.",
+      "noPermission": "Você não tem permissão para fazer check-in neste evento",
+      "alreadyCheckedIn": "O usuário já fez check-in"
+    },
+    "info": {
+      "name": "Nome",
+      "date": "Data",
+      "startTime": "Horário de início",
+      "endTime": "Horário de término",
+      "venue": "Local",
+      "attendees": "Participantes",
+      "allowedDomains": "Domínios de e-mail permitidos",
+      "shareLink": "Compartilhar link de presença",
+      "scanQr": "Escanear QR code",
+      "downloadReport": "Baixar relatório",
+      "stopAccepting": "Parar de aceitar respostas",
+      "stopped": "Respostas encerradas com sucesso",
+      "stopError": "Não foi possível parar de aceitar respostas",
+      "scan": "Escanear"
+    },
+    "download": {
+      "title": "Relatório de evento presencial do Trackit",
+      "participantName": "Nome do participante",
+      "email": "E-mail",
+      "checkInTime": "Horário do check-in",
+      "name": "Nome",
+      "venue": "Local",
+      "date": "Data",
+      "startTime": "Horário de início",
+      "endTime": "Horário de término",
+      "participants": "Participantes",
+      "allowedEmailDomains": "Domínios de e-mail permitidos"
+    },
+    "public": {
+      "ended": "Este evento já terminou.",
+      "createOwn": "Crie seu próprio evento",
+      "mustSignIn": "Você precisa estar conectado para fazer check-in neste evento.",
+      "noAccess": "Você não tem acesso a este evento.",
+      "createOwnEvent": "Crie seu próprio evento",
+      "success": "Sucesso",
+      "alreadyCheckedIn": "Você já fez check-in no evento.",
+      "showQr": "Mostre este QR code ao organizador do evento para fazer o check-in.",
+      "badge": "Eventos presenciais",
+      "quote": "Vá além da contagem de cabeças: o Trackit rastreia a presença em eventos presenciais. Tenha insights valiosos e gerencie seu evento sem complicação, tudo com o Trackit.",
+      "createEvent": "Crie seu evento",
+      "register": "Inscrever-se",
+      "registerSuccess": "Você se inscreveu com sucesso neste evento.",
+      "registerError": "Não foi possível se inscrever no evento.",
+      "notFound": "Evento não encontrado"
+    }
+  },
+  "Groups": {
+    "title": "Meus grupos",
+    "description": "Os grupos ajudam você a organizar relatórios de presença com os mesmos participantes. Você pode conversar, agendar reuniões, ter uma visão melhor da presença dos membros ao longo do tempo e muito mais.",
+    "create": "Criar",
+    "join": "Entrar",
+    "view": "Ver",
+    "stream": "Mural",
+    "attendance": "Presença",
+    "schedule": "Agenda",
+    "members": "Membros",
+    "settings": "Configurações",
+    "streamTitle": "Mural do grupo"
+  },
+  "Settings": {
+    "title": "Configurações",
+    "general": "Geral",
+    "profile": "Perfil",
+    "email": "E-mail",
+    "language": "Idioma",
+    "timeZone": "Fuso horário",
+    "delete": "Excluir",
+    "emailNotifications": "Notificações por e-mail",
+    "emailNotificationsDescription": "Controle se deseja receber e-mails do Trackit. Você ainda receberá e-mails administrativos mesmo com esta opção desativada.",
+    "name": "Nome",
+    "enterName": "Digite seu nome completo",
+    "dangerZone": "Zona de perigo",
+    "deleteAccountDescription": "Excluir sua conta removerá todos os seus relatórios de presença, participações em grupos e notas. Este é um processo irreversível; pense mais uma vez antes de continuar.",
+    "deleteAccountSoon": "Em breve você terá a opção de excluir sua conta.",
+    "errorSession": "Erro ao buscar a sessão do usuário",
+    "errorProfile": "Erro ao buscar o perfil",
+    "errorProfileTitle": "Erro ao buscar o perfil do usuário",
+    "errorPreference": "Erro ao atualizar a preferência de e-mail",
+    "errorName": "Erro ao atualizar o nome"
+  },
+  "Table": {
+    "columns": "Colunas",
+    "noResults": "Nenhum resultado.",
+    "selected": "{selected} de {total} linha(s) selecionada(s).",
+    "previous": "Anterior",
+    "next": "Próxima",
+    "selectAll": "Selecionar tudo",
+    "selectRow": "Selecionar linha",
+    "ids": {
+      "select": "Selecionar",
+      "meetCode": "Código do Meet",
+      "date": "Data",
+      "duration": "Duração",
+      "participants": "Participantes",
+      "view": "Ver relatório",
+      "name": "Nome do participante",
+      "email": "E-mail",
+      "checkInTime": "Horário do check-in",
+      "startTime": "Horário de início",
+      "endTime": "Horário de término",
+      "joinTime": "Horário de entrada",
+      "exitTime": "Horário de saída",
+      "attendancePercentage": "Percentual de presença",
+      "eventName": "Nome do evento"
+    }
+  },
+  "Feedback": {
+    "title": "Feedback do Trackit"
+  },
+  "Logo": {
+    "alt": "Logotipo do Trackit",
+    "title": "Trackit"
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "description": "A página que você procura não existe.",
+    "backHome": "Voltar para o início"
+  },
+  "Error": {
+    "title": "Algo deu errado",
+    "description": "Ocorreu um erro inesperado. Tente novamente.",
+    "retry": "Tentar novamente"
+  },
+  "Errors": {
+    "unauthenticated": "Desculpe! Você não está autenticado."
+  },
+  "Validation": {
+    "nameMin": "O nome deve ter pelo menos 2 caracteres."
+  },
+  "Extension": {
+    "getFree": "Obter extensão gratuita",
+    "getStarted": "Começar",
+    "edge": "Microsoft Edge",
+    "chrome": "Google Chrome",
+    "firefox": "Mozilla Firefox",
+    "brave": "Brave ou Arc"
+  },
+  "SaveReport": {
+    "generating": "Gerando relatório de presença",
+    "wait": "Não feche nem atualize esta aba. Vai levar apenas alguns segundos.",
+    "reportsInLocalStorage": "Relatórios no localStorage: {count}",
+    "allCaughtUp": "Tudo em dia!",
+    "noReports": "Não há relatórios no armazenamento local do seu navegador para atualizar.",
+    "refresh": "Atualize esta página se você acredita que deveria haver um relatório de presença.",
+    "goToDashboard": "Ir para o painel"
+  },
+  "UpdateNotes": {
+    "title": "Notas de atualização ( v2.0 )",
+    "items": [
+      "Adicionado o recurso de rastreamento de presença em eventos presenciais",
+      "Agora você pode baixar relatórios de presença em PDF",
+      "Os relatórios de presença agora são ordenados automaticamente por data (mais recente primeiro).",
+      "Adicionada a opção de excluir relatórios.",
+      "Interface renovada",
+      "Adicionada a opção de definir preferências de notificação por e-mail",
+      "Melhorias de desempenho"
+    ]
+  },
+  "Test": {
+    "title": "Testar componentes",
+    "testEmails": "Testar e-mails",
+    "previewEmail": "Pré-visualizar e-mail",
+    "selectTemplate": "Selecione um modelo de e-mail para exibir",
+    "magicLink": "Link mágico"
+  },
+  "Email": {
+    "sharedHeading": "{name} compartilhou um relatório de presença com você.",
+    "sharedPreview": "{name} compartilhou um relatório de presença com você.",
+    "sharedBody": "Você pode ver o relatório clicando no botão abaixo.",
+    "sharedButton": "Ver relatório",
+    "sharedCopy": "ou copie e cole esta URL no seu navegador:",
+    "sharedFooter": "Você está recebendo este e-mail porque alguém compartilhou um relatório de presença com você no {appName}. Se você não esperava este e-mail, pode ignorá-lo. Se estiver preocupado com a segurança da sua conta, responda a este e-mail para falar conosco."
+  }
+}

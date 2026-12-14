@@ -1,0 +1,443 @@
+{
+  "Metadata": {
+    "title": "Trackit - Google Meet Attendance Tracker",
+    "description": "Introducing TrackIt - the ultimate Google Meet attendance tracker extension! Trackit takes the hassle out of tracking attendance by providing detailed reports on who attended your meetings and how much. With easy installation and seamless integration with Google Meet, TrackIt allows you to start tracking attendance immediately. Say goodbye to manual attendance taking and hello to effortless reporting with TrackIt. Try it now and streamline your virtual meetings!",
+    "keywords": ["trackit", "visual brahma", "attendance", "google meet"],
+    "inPersonTitle": "Trackit - In-Person event Check-In",
+    "inPersonDescription": "In-Person event check-In Link",
+    "inPersonKeywords": ["trackit", "visual brahma", "attendance", "google meet", "offline events", "in-person event"]
+  },
+  "Common": {
+    "view": "View",
+    "share": "Share",
+    "download": "Download",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "create": "Create",
+    "or": "Or",
+    "all": "All",
+    "notCheckedIn": "Not Checked-In",
+    "linkCopied": "Link copied to clipboard",
+    "reportSaved": "Report saved successfully.",
+    "loading": "Loading...",
+    "tryNow": "Try Now",
+    "csv": "Download (.csv)",
+    "pdf": "Download (.pdf)",
+    "units": {
+      "year": "{count, plural, one {# year} other {# years}}",
+      "day": "{count, plural, one {# day} other {# days}}",
+      "hour": "{count, plural, one {# hour} other {# hours}}",
+      "minute": "{count, plural, one {# minute} other {# minutes}}",
+      "second": "{count, plural, one {# second} other {# seconds}}"
+    }
+  },
+  "Navigation": {
+    "general": "General",
+    "dashboard": "Dashboard",
+    "groups": "Groups",
+    "inPerson": "In-Person",
+    "reports": "Reports",
+    "notes": "Notes",
+    "settings": "Settings",
+    "helpSupport": "Help & Support",
+    "docs": "Docs",
+    "contactUs": "Contact Us",
+    "feedback": "Feedback",
+    "new": "New",
+    "comingSoon": "Coming soon",
+    "logout": "Logout",
+    "buyCoffee": "Buy a Coffee",
+    "lovingTrackit": "Loving Trackit? Help us grow by buying us a coffee.",
+    "getStarted": "Get Started"
+  },
+  "Footer": {
+    "rights": "© {year} Trackit. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "guide": "Guide",
+    "feedback": "Feedback",
+    "contribute": "Contribute",
+    "donate": "Donate",
+    "contactUs": "Contact Us"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "ptBR": "Português (Brasil)"
+  },
+  "Theme": {
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System"
+  },
+  "Auth": {
+    "signIn": "Sign In Now",
+    "magicLinkSubject": "Your {appName} Login Link",
+    "magicLinkPreview": "Your Login Link to sign in to {appName}",
+    "magicLinkHeading": "Your Login Link",
+    "magicLinkWelcome": "Welcome to {appName}!",
+    "magicLinkInstructions": "Please click the magic link below to sign in to your account.",
+    "magicLinkButton": "Sign in",
+    "magicLinkCopy": "or copy and paste this URL into your browser:",
+    "magicLinkFooter": "You're receiving this email because you or someone else wants to sign in to {appName}. If you were not expecting this email, you can ignore this email. If you are concerned about your account's safety, please reply to this email to get in touch with us."
+  },
+  "Marketing": {
+    "Home": {
+      "badge": "Introducing In-Person Events",
+      "title": "The Attendance Tracker tool you’ll enjoy using",
+      "subtitle": "Automatically track attendance for your Google Meet meetings and get detailed reports on who attended and how much.",
+      "subtitleSecondary": "Now with In-Person events check-in management.",
+      "features": {
+        "automaticTitle": "Fully Automatic",
+        "automaticDescription": "Everything is done for you automatically. Just download trackit extension and relax.",
+        "secureTitle": "Secure",
+        "secureDescription": "We are working very sincerely to secure your data.",
+        "inPersonTitle": "In-Person Events",
+        "inPersonDescription": "Easy check-in management for in-person events.",
+        "reportTitle": "Detailed Report",
+        "reportDescription": "Get detailed report of attendance for every google meet videocall.",
+        "historyTitle": "Attendance History",
+        "historyDescription": "All your attendance reports are securely stored in our database. You can access them anytime.",
+        "controlTitle": "Full Control",
+        "controlDescription": "You have full access to your every data saved in our database."
+      },
+      "automaticSectionTitle": "Fully Automatic",
+      "automaticSectionDescription": "Just download the extension and we will do the rest. Everytime you join a google meet meeting, we will automatically start tracking attendance for you.",
+      "chromeAlt": "Chrome Extension",
+      "reportAlt": "Attendance Report",
+      "reportSectionTitle": "Detailed Attendance Report",
+      "reportSectionDescription": "Get details of every participants joining time, total duration they were present for and many more features are coming soon.",
+      "ctaTitle": "Get started with Trackit today",
+      "ctaDescription": "Trackit provides deep insights of the attendance of online classes with great analysis tools."
+    },
+    "InPerson": {
+      "title": "Trackit - In-Person event Check-In made easy",
+      "description": "Introducing In-Person event check-In with Trackit. Track attendance for your in-person events with ease. Get detailed reports on who attended, when and from where.",
+      "keywords": ["trackit", "visual brahma", "attendance", "google meet", "offline events", "in-person event"],
+      "badge": "Introducing In-Person Events",
+      "heading": "Easy Check-Ins for In-Person Events",
+      "subtitle": "Track attendance for your in-person events with ease. Get detailed reports on of your events.",
+      "createEvent": "Create an Event",
+      "features": {
+        "checkInTitle": "Easy Check-In",
+        "checkInDescription": "Simply scan the attendee QR code to check-in them for your in-person events.",
+        "secureTitle": "Secure",
+        "secureDescription": "We are working very sincerely to secure your data.",
+        "domainsTitle": "Restrict Email Domains",
+        "domainsDescription": "You can restrict the email domains of the attendees. So only the attendees with the specified email domains can check-in the event.",
+        "reportTitle": "Detailed Report",
+        "reportDescription": "Get detailed report of attendance for your in-person events.",
+        "historyTitle": "Attendance History",
+        "historyDescription": "All your attendance reports are securely stored in our database. You can access them anytime.",
+        "controlTitle": "Full Control",
+        "controlDescription": "You have full access to your every data saved in our database."
+      },
+      "ctaTitle": "Get started with Trackit today",
+      "ctaDescription": "Trackit provides deep insights of the attendance of online classes and in-person events with great analysis tools."
+    },
+    "Guide": {
+      "howToTitle": "How to use trackit",
+      "steps": "1. Add Trackit extension to your favourite browser from Trackit website homepage.\n2. Sign up on trackit website.\n3. Enjoy your meet without taking tension of attendance.\n4. As your meet ends we will show you the attendance report automatically.",
+      "fixErrorsTitle": "How to fix errors",
+      "fixErrorsDescription": "In this video I have discussed how the extension works and how to fix various errors which can occur.",
+      "howToVideoTitle": "How to use Trackit : Google Meet Attendance Tracker",
+      "fixErrorsVideoTitle": "Bug Squashing : Fixing Errors in Trackit"
+    },
+    "Privacy": {
+      "title": "Privacy Policy",
+      "intro": "Our extension utilises browser local storage to store meet data. It's stored there until you login to our website. For authenticated users attendance is stored in secured database. We only record attendees name, time they joined, for how long they were present and when they left the meeting. We don't share your data with anyone. You have total control over all your data.",
+      "inPersonTitle": "In-Person Events",
+      "inPersonCamera": "To check-in a user to in-person event, event organizers need to provide access to their device camera. This is used to check-In users to the event and is not used for any other purpose.",
+      "inPersonEmail": "For In-Person events participants email address is shared with the event organizer. By checking in to an event you agree to share your email address with the event organizer."
+    },
+    "Contact": {
+      "title": "Contact Us",
+      "description": "You can reach out to us anytime at {email}.",
+      "chatNow": "Chat Now"
+    }
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome👋, {name}",
+    "tryFeatures": "Try new features in Trackit",
+    "featureInPersonTitle": "In-Person Events",
+    "featureInPersonDescription": "Easy check-in for your in-person events. Create attendance links and track attendance.",
+    "featureReportsTitle": "Attendance Reports",
+    "featureReportsDescription": "Keep track of your attendance and generate reports for your meetings and classes.",
+    "featureGroupsTitle": "Groups",
+    "featureGroupsDescription": "Create groups for your class, team, or organization and track meetings and attendance more effectively."
+  },
+  "Reports": {
+    "title": "Attendance Reports",
+    "description": "View, share and download your attendance reports",
+    "meetCode": "Meet Code",
+    "date": "Date",
+    "duration": "Duration",
+    "participants": "Participants",
+    "viewReport": "View Report",
+    "reportTitle": "Attendance Report",
+    "reportDescription": "Your attendance report contains name, join time, and attendance percentage of all the attendees.",
+    "tabReport": "Report",
+    "tabShare": "Share",
+    "tabInfo": "Info",
+    "tabSettings": "Settings",
+    "infoMeetcode": "Meetcode",
+    "infoDate": "Date",
+    "infoStartTime": "Start Time",
+    "infoEndTime": "End Time",
+    "infoDuration": "Duration",
+    "infoParticipants": "Participants",
+    "copyLink": "Copy Link",
+    "downloadCsv": "Download (.csv)",
+    "downloadPdf": "Download (.pdf)",
+    "anyoneWithLink": "Anyone with link can view",
+    "share": "Share",
+    "shareError": "Failed to share report",
+    "publicStatusError": "Failed to update report public view status",
+    "deleteTitle": "Delete",
+    "deleteWarning": "Deleting a report is an irreversible process. Once you delete a report, it cannot be recovered.",
+    "deleteConfirmTitle": "Are you absolutely sure?",
+    "deleteConfirmDescription": "You are about to delete this report. This cannot be undone.",
+    "deleteSuccess": "Report deleted successfully.",
+    "deleteError": "Failed to delete the report. Please try again later.",
+    "notFound": "Report not found",
+    "participantsTable": {
+      "participantName": "Participant Name",
+      "joinTime": "Join Time",
+      "exitTime": "Exit Time",
+      "attendancePercentage": "Attendance Percentage"
+    },
+    "download": {
+      "participantName": "Participant Name",
+      "joinTime": "Join Time",
+      "exitTime": "Exit Time",
+      "attendancePercentage": "Attendance Percentage",
+      "title": "Trackit Attendance Report"
+    }
+  },
+  "InPerson": {
+    "layoutTitle": "In-Person Attendance",
+    "layoutDescription": "Take attendance for your in-person events.",
+    "createLink": "Create Attendance Link",
+    "empty": "You have no in-person attendance links, let's create one.",
+    "table": {
+      "eventName": "Event Name",
+      "date": "Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "viewReport": "View Report"
+    },
+    "attendeesTable": {
+      "participantName": "Participant Name",
+      "email": "Email",
+      "checkInTime": "Check-In Time"
+    },
+    "new": {
+      "title": "Create Attendance Link",
+      "created": "Attendance link created successfully",
+      "createError": "Failed to create attendance link",
+      "eventName": "Event Name",
+      "eventNamePlaceholder": "Event Name e.g. 'Tech Meetup'",
+      "venue": "Venue",
+      "venuePlaceholder": "Venue e.g. 'Apple Park'",
+      "allowedDomains": "Allowed Email Domains",
+      "allowedDomainsDescription": "Only users with emails from these domains will be allowed to check-in. Leave empty to allow all domains.",
+      "allowedEmails": "Allowed Emails",
+      "allowedEmailsDescription": "Only users with these emails will be allowed to check-in. This will override the allowed email domains. Leave empty to allow anyone.",
+      "createdCard": "Attendance Link created successfully."
+    },
+    "upload": {
+      "message": "Make sure there is a column containing emails.",
+      "clickToUpload": "Click to upload",
+      "orDragAndDrop": "or drag and drop",
+      "selectFile": "Please select a file to upload",
+      "extractError": "Error extracting emails from file. Please make sure there is a column containing emails.",
+      "noColumns": "No columns found in the csv file",
+      "noEmails": "No valid emails found in the csv file"
+    },
+    "scan": {
+      "instructions": "Click the button below to scan attendee Qr Code. Camera permission is required to scan Qr code.",
+      "button": "Scan Qr Code",
+      "checkingIn": "Checking In user",
+      "checkedIn": "Checked in successfully",
+      "error": "Error checking in",
+      "permissionDenied": "Permission to access camera was denied. Please allow camera access to scan Qr code.",
+      "browserNoCamera": "It seems like your browser doesn't have access to camera. Please allow camera access to scan Qr code.",
+      "cameraBusy": "Other applications or browser tab might be using camera. Please close other camera applications or tabs and try again.",
+      "noPermission": "You do not have permission to check-in to this event",
+      "alreadyCheckedIn": "User already checked in"
+    },
+    "info": {
+      "name": "Name",
+      "date": "Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "venue": "Venue",
+      "attendees": "Attendees",
+      "allowedDomains": "Allowed Email Domains",
+      "shareLink": "Share Attendance Link",
+      "scanQr": "Scan QR Code",
+      "downloadReport": "Download Report",
+      "stopAccepting": "Stop Accepting Responses",
+      "stopped": "Successfully stopped accepting responses",
+      "stopError": "Failed to stop accepting responses",
+      "scan": "Scan"
+    },
+    "download": {
+      "title": "Trackit In Person Event Report",
+      "participantName": "Participant Name",
+      "email": "Email",
+      "checkInTime": "Check-In Time",
+      "name": "Name",
+      "venue": "Venue",
+      "date": "Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "participants": "Participants",
+      "allowedEmailDomains": "Allowed Email Domains"
+    },
+    "public": {
+      "ended": "This event has already ended.",
+      "createOwn": "Create your own event",
+      "mustSignIn": "You must be signed in to check-in to this event.",
+      "noAccess": "You do not have access to this event.",
+      "createOwnEvent": "Create your own Event",
+      "success": "Success",
+      "alreadyCheckedIn": "You have already checked in to the event.",
+      "showQr": "Show this QR code to the event organizer to check-in.",
+      "badge": "In-Person Events",
+      "quote": "Go beyond the headcount: Trackit tracks attendance for in-person events. Gain valuable insights and manage your event seamlessly – all with Trackit.",
+      "createEvent": "Create your event",
+      "register": "Register",
+      "registerSuccess": "You have successfully registered for this event.",
+      "registerError": "Failed to register for the event.",
+      "notFound": "Event not found"
+    }
+  },
+  "Groups": {
+    "title": "My Groups",
+    "description": "Groups help you organise attendance reports with same participants. You can chat, schedule meetings, get better overview of attendance of members over time and more.",
+    "create": "Create",
+    "join": "Join",
+    "view": "View",
+    "stream": "Stream",
+    "attendance": "Attendance",
+    "schedule": "Schedule",
+    "members": "Members",
+    "settings": "Settings",
+    "streamTitle": "GroupStreamPage"
+  },
+  "Settings": {
+    "title": "Settings",
+    "general": "General",
+    "profile": "Profile",
+    "email": "Email",
+    "language": "Language",
+    "timeZone": "Time zone",
+    "delete": "Delete",
+    "emailNotifications": "Email Notifications",
+    "emailNotificationsDescription": "Control whether to recieve e-mail from Trackit. You will still recieve administrative emails even if this setting is turned off.",
+    "name": "Name",
+    "enterName": "Enter your full name",
+    "dangerZone": "Danger Zone",
+    "deleteAccountDescription": "Deleting your account will remove all your attendance reports, group memberships and notes. This is an irreversible process, think once more before moving ahead.",
+    "deleteAccountSoon": "You will soon have option to delete your account.",
+    "errorSession": "Error fetching user session",
+    "errorProfile": "Error fetching profile",
+    "errorProfileTitle": "Error fetching user profile",
+    "errorPreference": "Error updating email preference",
+    "errorName": "Error updating name"
+  },
+  "Table": {
+    "columns": "Columns",
+    "noResults": "No results.",
+    "selected": "{selected} of {total} row(s) selected.",
+    "previous": "Previous",
+    "next": "Next",
+    "selectAll": "Select all",
+    "selectRow": "Select row",
+    "ids": {
+      "select": "Select",
+      "meetCode": "Meet Code",
+      "date": "Date",
+      "duration": "Duration",
+      "participants": "Participants",
+      "view": "View Report",
+      "name": "Participant Name",
+      "email": "Email",
+      "checkInTime": "Check-In Time",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "joinTime": "Join Time",
+      "exitTime": "Exit Time",
+      "attendancePercentage": "Attendance Percentage",
+      "eventName": "Event Name"
+    }
+  },
+  "Feedback": {
+    "title": "Trackit Feedback"
+  },
+  "Logo": {
+    "alt": "Trackit logo",
+    "title": "Trackit"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist.",
+    "backHome": "Back to home"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try again.",
+    "retry": "Try again"
+  },
+  "Errors": {
+    "unauthenticated": "Sorry! You are not authenticated."
+  },
+  "Validation": {
+    "nameMin": "Name must be at least 2 characters."
+  },
+  "Extension": {
+    "getFree": "Get Free Extension",
+    "getStarted": "Get Started",
+    "edge": "Microsoft Edge",
+    "chrome": "Google Chrome",
+    "firefox": "Mozilla Firefox",
+    "brave": "Brave or Arc"
+  },
+  "SaveReport": {
+    "generating": "Generating Attendance Report",
+    "wait": "Please don't close or refresh this tab. It will just take a few seconds.",
+    "reportsInLocalStorage": "Reports in localStorage: {count}",
+    "allCaughtUp": "All Caught up!",
+    "noReports": "There are no reports in your browser localstorage to update.",
+    "refresh": "Refresh this page if you think there should be an attendance report.",
+    "goToDashboard": "Go to Dashboard"
+  },
+  "UpdateNotes": {
+    "title": "Update Notes ( v2.0 )",
+    "items": [
+      "Added In Person events attendance tracking feature",
+      "Now you can download attendance reports in PDF format",
+      "Attendance reports are now automatically sorted by date (latest one first).",
+      "Added option to delete reports.",
+      "Revamped UI",
+      "Added option to set email notification preferences",
+      "Improved performance"
+    ]
+  },
+  "Test": {
+    "title": "Test Components",
+    "testEmails": "Test Emails",
+    "previewEmail": "Preview Email",
+    "selectTemplate": "Select an email template to display",
+    "magicLink": "Magic Link"
+  },
+  "Email": {
+    "sharedHeading": "{name} has shared an attendance report with you.",
+    "sharedPreview": "{name} has shared an attendance report with you.",
+    "sharedBody": "You can view the report by clicking the button below.",
+    "sharedButton": "View Report",
+    "sharedCopy": "or copy and paste this URL into your browser:",
+    "sharedFooter": "You're receiving this email because someone has shared an attendance report with you on {appName}. If you were not expecting this email, you can ignore this email. If you are concerned about your account's safety, please reply to this email to get in touch with us."
+  }
+}
